@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design Up! - แพลตฟอร์มเรียนรู้เทคนิคการออกแบบ สร้างสรรค์ไอเดีย และพัฒนาทักษะสื่อดิจิทัล">
+    <title>Design Up!</title>
+    <link rel="stylesheet" href="DesignUp.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- พื้นหลังดาวระยิบระยับ -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <header class="navbar">
+        <!-- โลโก้ Design Up -->
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+
+        <!-- ปุ่ม Hamburger สำหรับมือถือ / แท็บเล็ต -->
+        <button class="mobile-menu-toggle" id="menuToggle" aria-label="เปิด/ปิดเมนู" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <!-- 1. บทเรียน (Lesson) -->
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item active">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <!-- 2. MY LEARNY -->
+            <div class="nav-dropdown">
+                <a href="mylearny.html" class="nav-item">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="mylearny.html#in-progress">บทเรียนที่เรียนอยู่</a>
+                    <a href="mylearny.html#completed">บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <!-- 3. BOOKMARK -->
+            <div class="nav-dropdown">
+                <a href="bookmark.html" class="nav-item">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="bookmark.html#saved">รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <!-- 4. PROFILE -->
+            <div class="nav-dropdown">
+                <a href="profile.html" class="nav-item">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="main-content">
+        <div class="text-section">
+            <h2 class="fade-in-text welcome-title">Hello, Welcome to</h2>
+            <h1 class="fade-in-text title">DESIGN UP!</h1>
+            <p class="fade-in-text subtitle">
+                เรียนรู้เทคนิคการออกแบบ สร้างสรรค์ไอเดียใหม่ๆ และพัฒนาทักษะการทำสื่อดิจิทัลให้โดดเด่นในแบบของคุณ
+            </p>
+            <a href="#starter-kit" class="fade-in-text btn-start-lesson">
+                Start the Lesson
+                <span class="play-icon">▶</span>
+            </a>
+        </div>
+        <!-- กล่องจิ๊กซอว์ฝั่งขวา -->
+        <div class="jigsaw-container" id="jigsawContainer"></div>
+    </main>
+
+    <!-- แถบเลื่อนด้านล่าง (Marquee) -->
+    <section class="marquee-section">
+        <div class="marquee-track">
+            <!-- ชุดที่ 1 -->
+            <div class="marquee-group">
+                <div class="marquee-item" data-name="createwithalena" data-role="(Alena | Freelance Graphic + Brand Designer)" data-img="createwithalena.jpg" data-bio="นักออกแบบแบรนด์และเว็บไซต์ (Brand and web designer)" data-link="https://www.instagram.com/createwithalena/">
+                    <div class="marquee-avatar"><img src="createwithalena.jpg" alt="createwithalena"></div>
+                    <div class="marquee-text"><h4>createwithalena</h4><p>(Alena | Freelance Graphic + Brand Designer)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="1 Room" data-role="Graphic Design" data-img="1Room.jpeg" data-bio="กราฟิกดีไซน์ ศิลปะ และทฤษฎีการออกแบบ" data-link="https://www.tiktok.com/@1.room">
+                    <div class="marquee-avatar"><img src="1Room.jpeg" alt="1 Room"></div>
+                    <div class="marquee-text"><h4>1 Room</h4><p>(กราฟิกดีไซน์ ศิลปะ และทฤษฎีการออกแบบ)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="RonNy BBA ตัวตึง" data-role="Content & Social Media" data-img="RonNyBBA.jpeg" data-bio="Personal Branding และวางแผนกลยุทธ์คอนเทนต์" data-link="https://www.tiktok.com/@ronaeng">
+                    <div class="marquee-avatar"><img src="RonNyBBA.jpeg" alt="RonNy BBA ตัวตึง"></div>
+                    <div class="marquee-text"><h4>RonNy BBA ตัวตึง</h4><p>(Content & Social Media)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="Jetts | แว๊บมาเล่า" data-role="Visual Art, กราฟิก และการทำคอนเทนต์" data-img="Jetts.jpeg" data-bio="เทคนิคการดีไซน์ ข้อคิดการทำงาน และการทำคอนเทนต์" data-link="https://www.tiktok.com/@jetts1407">
+                    <div class="marquee-avatar"><img src="Jetts.jpeg" alt="Jetts | แว๊บมาเล่า"></div>
+                    <div class="marquee-text"><h4>Jetts | แว๊บมาเล่า</h4><p>(Visual Art, กราฟิก และการทำคอนเทนต์)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="Bearrics Creative Agency" data-role="การตลาด งานวิดีโอ โปรดักชัน และงานดีไซน์" data-img="bearricsagency.jpeg" data-bio="การทำโฆษณา และงานโปรดักชันวิดีโอออกมาให้เข้าใจง่าย เพื่อโชว์ศักยภาพและสร้างตัวตนของเอเจนซี" data-link="https://www.tiktok.com/@bearricsagency">
+                    <div class="marquee-avatar"><img src="bearricsagency.jpeg" alt="Bearrics Creative Agency"></div>
+                    <div class="marquee-text"><h4>Bearrics Creative Agency</h4><p>(การตลาด งานวิดีโอ โปรดักชัน และงานดีไซน์)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="designism | เสพติดดีไซน์" data-role="เทคนิค กราฟิกดีไซน์ เครื่องมือโปรแกรม" data-img="designism.jpeg" data-bio="ทริกการทำงานกราฟิกแบบรวดเร็ว อัปเดตไอเดีย และแจกแจงแหล่งทรัพยากรดีๆ" data-link="https://www.tiktok.com/@designism.info">
+                    <div class="marquee-avatar"><img src="designism.jpeg" alt="designism | เสพติดดีไซน์"></div>
+                    <div class="marquee-text"><h4>designism | เสพติดดีไซน์</h4><p>(เทคนิค กราฟิกดีไซน์ เครื่องมือโปรแกรม)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+            </div>
+            <!-- ชุดที่ 2 (Infinite Loop) -->
+            <div class="marquee-group" aria-hidden="true">
+                <div class="marquee-item" data-name="createwithalena" data-role="(Alena | Freelance Graphic + Brand Designer)" data-img="createwithalena.jpg" data-bio="นักออกแบบแบรนด์และเว็บไซต์ (Brand and web designer)" data-link="https://www.instagram.com/createwithalena/">
+                    <div class="marquee-avatar"><img src="createwithalena.jpg" alt="createwithalena"></div>
+                    <div class="marquee-text"><h4>createwithalena</h4><p>(Alena | Freelance Graphic + Brand Designer)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="1 Room" data-role="Graphic Design" data-img="1Room.jpeg" data-bio="กราฟิกดีไซน์ ศิลปะ และทฤษฎีการออกแบบ" data-link="https://www.tiktok.com/@1.room">
+                    <div class="marquee-avatar"><img src="1Room.jpeg" alt="1 Room"></div>
+                    <div class="marquee-text"><h4>1 Room</h4><p>(กราฟิกดีไซน์ ศิลปะ และทฤษฎีการออกแบบ)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="RonNy BBA ตัวตึง" data-role="Content & Social Media" data-img="RonNyBBA.jpeg" data-bio="Personal Branding และวางแผนกลยุทธ์คอนเทนต์" data-link="https://www.tiktok.com/@ronaeng">
+                    <div class="marquee-avatar"><img src="RonNyBBA.jpeg" alt="RonNy BBA ตัวตึง"></div>
+                    <div class="marquee-text"><h4>RonNy BBA ตัวตึง</h4><p>(Content & Social Media)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="Jetts | แว๊บมาเล่า" data-role="Visual Art, กราฟิก และการทำคอนเทนต์" data-img="Jetts.jpeg" data-bio="เทคนิคการดีไซน์ ข้อคิดการทำงาน และการทำคอนเทนต์" data-link="https://www.tiktok.com/@jetts1407">
+                    <div class="marquee-avatar"><img src="Jetts.jpeg" alt="Jetts | แว๊บมาเล่า"></div>
+                    <div class="marquee-text"><h4>Jetts | แว๊บมาเล่า</h4><p>(Visual Art, กราฟิก และการทำคอนเทนต์)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="Bearrics Creative Agency" data-role="การตลาด งานวิดีโอ โปรดักชัน และงานดีไซน์" data-img="bearricsagency.jpeg" data-bio="การทำโฆษณา และงานโปรดักชันวิดีโอออกมาให้เข้าใจง่าย เพื่อโชว์ศักยภาพและสร้างตัวตนของเอเจนซี" data-link="https://www.tiktok.com/@bearricsagency">
+                    <div class="marquee-avatar"><img src="bearricsagency.jpeg" alt="Bearrics Creative Agency"></div>
+                    <div class="marquee-text"><h4>Bearrics Creative Agency</h4><p>(การตลาด งานวิดีโอ โปรดักชัน และงานดีไซน์)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+                <div class="marquee-item" data-name="designism | เสพติดดีไซน์" data-role="เทคนิค กราฟิกดีไซน์ เครื่องมือโปรแกรม" data-img="designism.jpeg" data-bio="ทริกการทำงานกราฟิกแบบรวดเร็ว อัปเดตไอเดีย และแจกแจงแหล่งทรัพยากรดีๆ" data-link="https://www.tiktok.com/@designism.info">
+                    <div class="marquee-avatar"><img src="designism.jpeg" alt="designism | เสพติดดีไซน์"></div>
+                    <div class="marquee-text"><h4>designism | เสพติดดีไซน์</h4><p>(เทคนิค กราฟิกดีไซน์ เครื่องมือโปรแกรม)</p></div>
+                </div>
+                <div class="flower-separator">🌸</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วน Weekly Content Video -->
+    <section class="video-section" id="intro-video">
+        <div class="video-container-inner">
+            <h2 class="video-section-title">Course Intro Video</h2>
+            
+            <div class="video-slider-wrapper">
+                <button class="slider-arrow arrow-left" id="slideLeft" aria-label="Previous Video">❮</button>
+                <div class="video-slider-container" id="videoSlider">
+                    <div class="video-slider-track">
+                        <!-- การ์ดที่ 1 -->
+                        <a href="https://www.instagram.com/p/DdbrdbcRSA9/" target="_blank" class="video-card">
+                            <div class="video-thumb">
+                                <video src="colors.mp4" muted loop playsinline preload="metadata"></video>
+                                <span class="video-time">00:14</span>
+                            </div>
+                            <div class="video-info">
+                                <h3>Color pairing tips</h3>
+                                <p>(Palette & Tone)</p>
+                            </div>
+                            <div class="video-play-btn">▶</div>
+                        </a>
+                        <!-- การ์ดที่ 2 -->
+                        <a href="https://vt.tiktok.com/ZSppfSeR3/" target="_blank" class="video-card">
+                            <div class="video-thumb">
+                                <video src="Rule.mp4" muted loop playsinline preload="metadata"></video>
+                                <span class="video-time">00:50</span>
+                            </div>
+                            <div class="video-info">
+                                <h3>Rule of Thirds</h3>
+                                <p>(Rule of Thirds)</p>
+                            </div>
+                            <div class="video-play-btn">▶</div>
+                        </a>
+                        <!-- การ์ดที่ 3 -->
+                        <a href="https://www.tiktok.com/@1.room/video/7552176430486998280" target="_blank" class="video-card">
+                            <div class="video-thumb">
+                                <video src="Text.mp4" muted loop playsinline preload="metadata"></video>
+                                <span class="video-time">00:48</span>
+                            </div>
+                            <div class="video-info">
+                                <h3>Layout Principles</h3>
+                                <p>(Text on Image)</p>
+                            </div>
+                            <div class="video-play-btn">▶</div>
+                        </a>
+                        <!-- การ์ดที่ 4 -->
+                        <a href="https://www.tiktok.com/@1.room/video/7506926747410009362?_r=1&_t=ZS-9BRwJr1bt90" target="_blank" class="video-card">
+                            <div class="video-thumb">
+                                <video src="Font.mp4" muted loop playsinline preload="metadata"></video>
+                                <span class="video-time">00:48</span>
+                            </div>
+                            <div class="video-info">
+                                <h3>Font Matters</h3>
+                                <p>(Font Choice 101)</p>
+                            </div>
+                            <div class="video-play-btn">▶</div>
+                        </a>
+                        <!-- การ์ดที่ 5 -->
+                        <a href="https://www.tiktok.com/@ronaeng/video/7658290603519692053?_r=1&_t=ZS-9BS2Rq8XwtW" target="_blank" class="video-card">
+                            <div class="video-thumb">
+                                <video src="Content.mp4" muted loop playsinline preload="metadata"></video>
+                                <span class="video-time">15:45</span>
+                            </div>
+                            <div class="video-info">
+                                <h3>Content</h3>
+                                <p>(Content Idea Techniques)</p>
+                            </div>
+                            <div class="video-play-btn">▶</div>
+                        </a>
+                    </div>
+                </div>
+                <button class="slider-arrow arrow-right" id="slideRight" aria-label="Next Video">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วน Showcase รูปและหัวข้อ -->
+    <section class="showcase-section" id="all-lessons">
+        <div class="stars-container-showcase" id="showcaseStars"></div>
+        
+        <div class="showcase-container">
+            <h2 class="showcase-section-title">All Lessons</h2>
+            
+            <div class="showcase-canvas" id="showcaseCanvas">
+                <!-- ชิ้นที่ 1 -->
+                <div class="showcase-item"
+                     data-title="Color Matching"
+                     data-img="ColorMatching.jpg"
+                     data-desc="Color Matching — จับคู่สีให้เข้ากัน
+การเลือกใช้สีหลายสีในงานออกแบบให้กลมกลืน ดูเป็นพวกเดียวกัน และส่งเสริมอารมณ์ของชิ้นงาน โดยไม่ทำให้สายตาดูขัดแย้งหรือลายตาจนเกินไป">
+                    <div class="showcase-img-box">
+                        <img src="ColorMatching.jpg" alt="Color Matching">
+                    </div>
+                    <h3>Color Matching</h3>
+                </div>
+                <!-- ชิ้นที่ 2 -->
+                <div class="showcase-item"
+                     data-title="Rule of Thirds"
+                     data-img="RuleofThirds.jpg"
+                     data-desc="Poster Design Rules (Rule of Thirds) — ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ
+การจัดองค์ประกอบโปสเตอร์ให้ดูน่าสนใจ อ่านง่าย และสื่อสารได้ตรงประเด็น ผ่าน 3 แนวทางหลัก ได้แก่ Rule of Thirds, One Tone , และ Less is More">
+                    <div class="showcase-img-box">
+                        <img src="RuleofThirds.jpg" alt="Rule of Thirds">
+                    </div>
+                    <h3>Rule of Thirds</h3>
+                </div>
+                <!-- ชิ้นที่ 3 -->
+                <div class="showcase-item"
+                     data-title="Layout & Composition"
+                     data-img="LayoutComposition.jpg"
+                     data-desc="Layout & Composition — จัดวางภาพและข้อความให้อ่านง่าย
+การจัดระเบียบตำแหน่ง ขนาด ระยะห่าง และลำดับความสำคัญของภาพ ข้อความ และพื้นที่ว่างในเฟรม เพื่อให้สายตาผู้ชมไล่อ่านข้อมูลได้ลื่นไหลและไม่สับสน">
+                    <div class="showcase-img-box">
+                        <img src="LayoutComposition.jpg" alt="Layout & Composition">
+                    </div>
+                    <h3>Layout & Composition</h3>
+                </div>
+                <!-- ชิ้นที่ 4 -->
+                <div class="showcase-item"
+                     data-title="Font Pairing"
+                     data-img="FontPairing.jpg"
+                     data-desc="Font Pairing — เลือกฟอนต์อย่างไรไม่ให้งานดูรก
+การจับคู่ฟอนต์ตั้งแต่ 2 แบบขึ้นไปในงานเดียวให้เสริมกัน ไม่แย่งซีนกันเอง เช่น ใช้ฟอนต์ที่ดูมีคาแรกเตอร์เด่นสำหรับหัวข้อ และใช้ฟอนต์ที่อ่านคล่องสบายตาสำหรับเนื้อหารายละเอียด">
+                    <div class="showcase-img-box">
+                        <img src="FontPairing.jpg" alt="Font Pairing">
+                    </div>
+                    <h3>Font Pairing</h3>
+                </div>
+                <!-- ชิ้นที่ 5 -->
+                <div class="showcase-item"
+                     data-title="Creative Idea Generation"
+                     data-img="CreativeIdeaGeneration.jpg"
+                     data-desc="Creative Idea Generation — คิดคอนเทนต์ไม่ออก ใช้เทคนิคหาไอเดียแบบไหน
+กระบวนการคิดและแตกยอดไอเดียใหม่ ๆ เมื่อตันหรือเริ่มต้นไม่ถูก โดยใช้เทคนิคช่วยเปิดมุมมอง เช่น การระดมสมอง, การตั้งคำถาม, การจดคำคีย์เวิร์ดแตกแขนง หรือการสังเกตแรงบันดาลใจรอบตัว">
+                    <div class="showcase-img-box">
+                        <img src="CreativeIdeaGeneration.jpg" alt="Creative Idea Generation">
+                    </div>
+                    <h3>Creative Idea Generation</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วน Design Starter Kit -->
+    <section class="starter-kit-section" id="starter-kit">
+        <div class="starter-kit-container">
+            <div class="starter-kit-header">
+                <h2>Design Starter Kit</h2>
+                <p>คู่มือเริ่มต้นสู่โลกแห่งการออกแบบสื่อดิจิทัล</p>
+            </div>
+            <div class="starter-cards-wrapper">
+                <!-- 1. Color Match -->
+                <div class="kit-card active" data-color="orange">
+                    <div class="kit-content">
+                        <h3>Color <br> Matching</h3>
+                        <div class="kit-preview-content">
+                            <div class="single-image-preview">
+                                <img src="ColorMatching1.jpg" alt="Color Match">
+                                <span>Color Palette Preview</span>
+                            </div>
+                        </div>
+                        <a href="ColorMatching.html" class="kit-start-btn">Start <span>»</span></a>
+                    </div>
+                </div>
+                <!-- 2. Rule of Thirds -->
+                <div class="kit-card" data-color="black">
+                    <div class="kit-content">
+                        <h3>Rule of<br> Thirds</h3>
+                        <div class="kit-preview-content">
+                            <div class="single-image-preview">
+                                <img src="RuleofThirds1.jpg" alt="Poster Design">
+                                <span>Poster Design Preview</span>
+                            </div>
+                        </div>
+                        <a href="Rules.html" class="kit-start-btn">Start <span>»</span></a>
+                    </div>
+                </div>
+                <!-- 3. Layout & Composition -->
+                <div class="kit-card" data-color="orange">
+                    <div class="kit-content">
+                        <h3>Layout &<br> Composition</h3>
+                        <div class="kit-preview-content">
+                            <div class="single-image-preview">
+                                <img src="LayoutComposition1.jpg" alt="Layout Basics">
+                                <span>Layout Basics Preview</span>
+                            </div>
+                        </div>
+                        <a href="Layout.html" class="kit-start-btn">Start <span>»</span></a>
+                    </div>
+                </div>
+                <!-- 4. Font Pairing -->
+                <div class="kit-card" data-color="black">
+                    <div class="kit-content">
+                        <h3>Font <br> Pairing</h3>
+                        <div class="kit-preview-content">
+                            <div class="single-image-preview">
+                                <img src="FontPairing1.jpg" alt="Font Guide">
+                                <span>Font Guide Preview</span>
+                            </div>
+                        </div>
+                        <a href="FontPairing.html" class="kit-start-btn">Start <span>»</span></a>
+                    </div>
+                </div>
+                <!-- 5. Creative Idea Generation -->
+                <div class="kit-card" data-color="orange">
+                    <div class="kit-content">
+                        <h3>Creative Idea <br> Generation</h3>
+                        <div class="kit-preview-content">
+                            <div class="single-image-preview">
+                                <img src="CreativeIdeaGeneration1.jpg" alt="Content Tips">
+                                <span>Content Tips Preview</span>
+                            </div>
+                        </div>
+                        <a href="Creative.html" class="kit-start-btn">Start <span>»</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วน Footer ล่างสุด -->
+    <footer class="footer-section">
+        <div class="stars-container-footer" id="footerStars"></div>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-col footer-cta">
+                    <h2>Start a Conversation</h2>
+                    <a href="mailto:hello@designup.com" class="email-link">
+                        <span class="plus-circle">+</span>
+                        <em>Email Me</em>
+                    </a>
+                </div>
+                <div class="footer-col footer-links">
+                    <a href="#top" class="active-link">HOME</a>
+                    <a href="#starter-kit">LESSON</a>
+                    <a href="mylearny.html">MY LEARNY</a>
+                    <a href="profile.html">PROFILE</a>
+                </div>
+                <div class="footer-col footer-contact">
+                    <p>123-456-7890</p>
+                    <p>hello@designup.com</p>
+                    <p>Bangkok, Thailand 10110</p>
+                </div>
+                <div class="footer-col footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Accessibility Statement</a>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-brand-huge">
+                <span class="brand-sans">DESIGN</span>
+                <span class="brand-serif">up!</span>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 by Design Up! . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- แถบรายละเอียดบทเรียนด้านข้าง (Lesson Sidebar Drawer) -->
+    <div class="lesson-sidebar-overlay" id="lessonSidebarOverlay">
+        <aside class="lesson-sidebar" id="lessonSidebar" aria-label="รายละเอียดบทเรียน">
+            <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="ปิดแถบข้าง">×</button>
+            <h2 class="sidebar-title" id="sidebarTitle">Lesson Title</h2>
+            <div class="sidebar-img-box">
+                <img src="" id="sidebarImg" alt="Lesson Image">
+            </div>
+            <p class="sidebar-desc" id="sidebarDesc">Lesson description...</p>
+        </aside>
+    </div>
+
+    <!-- Modal Popup -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="modalCloseBtn">×</button>
+            <div class="modal-avatar">
+                <img src="" id="modalImg" alt="Profile Image">
+            </div>
+            <h3 class="modal-name" id="modalName">Name</h3>
+            <p class="modal-role" id="modalRole">Role</p>
+            <p class="modal-bio" id="modalBio">Bio Details...</p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="modal-channel-btn" id="modalLink">
+                ไปยังช่องทางผลงาน / คลิปวิดีโอ <span>➔</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="DesignUp.js"></script>
+</body>
+</html>

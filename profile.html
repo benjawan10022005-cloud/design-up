@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Profile - DesignUp</title>
+    <link rel="stylesheet" href="profile2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- ชิ้นส่วนจิ๊กซอว์หลากสีลอยไปมาในพื้นหลัง -->
+    <div class="jigsaw-container" aria-hidden="true">
+        <svg class="jigsaw-piece puzzle-1" viewBox="0 0 100 100" fill="#ff6b00">
+            <path d="M30 10 H70 C70 20 80 20 80 10 H90 V40 C80 40 80 50 90 50 V90 H50 C50 80 40 80 40 90 H10 V60 C20 60 20 50 10 50 V10 H30 Z"/>
+        </svg>
+        <svg class="jigsaw-piece puzzle-2" viewBox="0 0 100 100" fill="#00b4d8">
+            <path d="M30 10 H70 C70 20 80 20 80 10 H90 V40 C80 40 80 50 90 50 V90 H50 C50 80 40 80 40 90 H10 V60 C20 60 20 50 10 50 V10 H30 Z"/>
+        </svg>
+        <svg class="jigsaw-piece puzzle-3" viewBox="0 0 100 100" fill="#ff4d6d">
+            <path d="M30 10 H70 C70 20 80 20 80 10 H90 V40 C80 40 80 50 90 50 V90 H50 C50 80 40 80 40 90 H10 V60 C20 60 20 50 10 50 V10 H30 Z"/>
+        </svg>
+        <svg class="jigsaw-piece puzzle-4" viewBox="0 0 100 100" fill="#2ec4b6">
+            <path d="M30 10 H70 C70 20 80 20 80 10 H90 V40 C80 40 80 50 90 50 V90 H50 C50 80 40 80 40 90 H10 V60 C20 60 20 50 10 50 V10 H30 Z"/>
+        </svg>
+        <svg class="jigsaw-piece puzzle-5" viewBox="0 0 100 100" fill="#ffb703">
+            <path d="M30 10 H70 C70 20 80 20 80 10 H90 V40 C80 40 80 50 90 50 V90 H50 C50 80 40 80 40 90 H10 V60 C20 60 20 50 10 50 V10 H30 Z"/>
+        </svg>
+        <svg class="jigsaw-piece puzzle-6" viewBox="0 0 100 100" fill="#7209b7">
+            <path d="M30 10 H70 C70 20 80 20 80 10 H90 V40 C80 40 80 50 90 50 V90 H50 C50 80 40 80 40 90 H10 V60 C20 60 20 50 10 50 V10 H30 Z"/>
+        </svg>
+    </div>
+
+    <!-- แถบเมนูด้านบนสุด (Header / Navbar) -->
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+        <nav class="nav-links" aria-label="เมนูหลัก">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item" aria-expanded="false">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable" aria-expanded="false">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="MyLearny.html#in-progress">• บทเรียนที่เรียนอยู่</a>
+                    <a href="MyLearny.html#completed">• บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable" aria-expanded="false">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="bookmark.html#saved">• รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item active unclickable" aria-expanded="false">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info" data-target-page="user">• ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit" data-target-page="edit">• แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications" data-target-page="notification">• ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- PROFILE MAIN (หน้าโปรไฟล์หลัก) -->
+        <section id="profile" class="page active">
+            <div class="heading">
+                <h1>MY <span class="orange">PROFILE</span></h1>
+                <p>จัดการข้อมูลบัญชีผู้ใช้งานของคุณ</p>
+            </div>
+            <div class="card">
+                <div class="profile-header">
+                    <div class="avatar" id="profileAvatar">
+                        <span class="avatar-emoji" id="profileAvatarEmoji">👤</span>
+                        <img id="profileAvatarImg" class="avatar-img" alt="รูปโปรไฟล์ผู้ใช้">
+                    </div>
+                    <div class="profile-meta">
+                        <h2 id="displayName">Benjawan</h2>
+                        <p id="displayEmail">user@email.com</p>
+                    </div>
+                </div>
+                <div class="menu">
+                    <a href="javascript:void(0)" data-page="user">
+                        <span class="menu-label">👤 ข้อมูลผู้ใช้</span>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                    <a href="javascript:void(0)" data-page="edit">
+                        <span class="menu-label">✏️ แก้ไขข้อมูลส่วนตัว</span>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                    <a href="javascript:void(0)" data-page="notification">
+                        <span class="menu-label">🔔 ตั้งค่าการแจ้งเตือน</span>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- USER INFORMATION -->
+        <section id="user" class="page">
+            <div class="heading">
+                <h1>USER <span class="orange">INFORMATION</span></h1>
+                <p>ข้อมูลบัญชีผู้ใช้งาน</p>
+            </div>
+            <div class="card">
+                <div class="user-info-top">
+                    <button type="button" class="avatar-picker-frame" id="changeAvatarBtn" title="คลิกเพื่อเปลี่ยนรูปโปรไฟล์">
+                        <span class="avatar-emoji" id="userAvatarEmoji">👤</span>
+                        <img id="userAvatarImg" class="avatar-img" alt="รูปโปรไฟล์บัญชีผู้ใช้">
+                        <span class="avatar-edit-badge">เปลี่ยนรูป</span>
+                    </button>
+                    <input type="file" id="avatarInput" accept="image/*" hidden>
+                    <div class="user-info-details">
+                        <h3>รายละเอียดบัญชีผู้ใช้</h3>
+                        <p class="info-row">ชื่อผู้ใช้ : <span id="userName">Benjawan</span></p>
+                        <p class="info-row">อีเมล : <span id="userEmail">user@email.com</span></p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="back" data-page="profile">
+                        กลับหน้า Profile
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDIT PROFILE -->
+        <section id="edit" class="page">
+            <div class="heading">
+                <h1>EDIT <span class="orange">PROFILE</span></h1>
+                <p>แก้ไขข้อมูลส่วนตัวของคุณ</p>
+            </div>
+            <div class="card">
+                <form id="editProfileForm">
+                    <label for="name">ชื่อผู้ใช้งาน</label>
+                    <input type="text" id="name" required>
+                    <label for="email">อีเมล</label>
+                    <input type="email" id="email" required>
+                    <div class="btn-group">
+                        <button type="submit">บันทึกข้อมูล</button>
+                        <button type="button" class="back" data-page="profile">
+                            ยกเลิก
+                        </button>
+                    </div>
+                    <p id="saveMessage" class="message"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- NOTIFICATION -->
+        <section id="notification" class="page">
+            <div class="heading">
+                <h1><span class="orange">NOTIFICATION</span> SETTINGS</h1>
+                <p>ตั้งค่าการแจ้งเตือนของคุณ</p>
+            </div>
+            <div class="card">
+                <div class="setting">
+                    <label for="lesson">แจ้งเตือนบทเรียนใหม่</label>
+                    <input type="checkbox" id="lesson" checked>
+                </div>
+                <div class="setting">
+                    <label for="news">แจ้งเตือนกิจกรรมและข่าวสาร</label>
+                    <input type="checkbox" id="news" checked>
+                </div>
+                <div class="setting">
+                    <label for="progress">แจ้งเตือนความคืบหน้าการเรียน</label>
+                    <input type="checkbox" id="progress" checked>
+                </div>
+                <div class="btn-group">
+                    <button type="button" id="saveNotificationBtn">
+                        บันทึกการตั้งค่า
+                    </button>
+                    <button type="button" class="back" data-page="profile">
+                        กลับหน้า Profile
+                    </button>
+                </div>
+                <p id="notificationMessage" class="message"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Design Up! | Learn • Create • Design
+    </footer>
+
+    <script src="profile3.js"></script>
+</body>
+</html>

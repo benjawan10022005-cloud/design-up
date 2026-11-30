@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learny</title>
+    <link rel="stylesheet" href="MyLearny2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+        </button>
+        <nav class="nav-links" id="navLinks">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item dropdown-trigger">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item active unclickable dropdown-trigger">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="MyLearny.html#in-progress">• บทเรียนที่เรียนอยู่</a>
+                    <a href="MyLearny.html#completed">• บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable dropdown-trigger">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="bookmark.html#saved">• รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable dropdown-trigger">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">• ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">• แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">• ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mylearny-container" id="in-progress">
+        <div class="header-title-box">
+            <h1 class="page-title">My Learning</h1>
+            <p class="page-subtitle">บทเรียนที่คุณกำลังเรียนรู้</p>
+        </div>
+        <div class="lessons-list" id="inProgressList">
+            <!-- บทที่ 1 -->
+            <div class="learning-card orange-theme" data-lesson-id="ColorMatching" data-lesson-url="ColorMatching.html">
+                <div class="card-left-img">
+                    <img src="ColorMatching.png" alt="Color Matching" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="status-badge" id="badge-ColorMatching">ยังไม่ได้เริ่ม</span>
+                    <h2 class="lesson-title">Color Matching</h2>
+                    <p class="lesson-desc">เรียนรู้การจับคู่สีให้ลงตัว สร้างงานที่ดูโดดเด่น</p>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="fill-ColorMatching" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text" id="text-ColorMatching">0%</span>
+                    </div>
+                </div>
+                <div class="card-actions" id="actions-ColorMatching">
+                    <a href="ColorMatching.html" class="continue-btn" id="btn-ColorMatching">เริ่มเรียน →</a>
+                </div>
+            </div>
+
+            <!-- บทที่ 2 -->
+            <div class="learning-card orange-theme" data-lesson-id="Rules" data-lesson-url="Rules.html">
+                <div class="card-left-img">
+                    <img src="Rule.png" alt="Poster Rules" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="status-badge" id="badge-Rules">ยังไม่ได้เริ่ม</span>
+                    <h2 class="lesson-title">Poster Design Rules</h2>
+                    <p class="lesson-desc">ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</p>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="fill-Rules" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text" id="text-Rules">0%</span>
+                    </div>
+                </div>
+                <div class="card-actions" id="actions-Rules">
+                    <a href="Rules.html" class="continue-btn" id="btn-Rules">เริ่มเรียน →</a>
+                </div>
+            </div>
+
+            <!-- บทที่ 3 -->
+            <div class="learning-card orange-theme" data-lesson-id="Layout" data-lesson-url="Layout.html">
+                <div class="card-left-img">
+                    <img src="Layout.png" alt="Layout & Composition" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="status-badge" id="badge-Layout">ยังไม่ได้เริ่ม</span>
+                    <h2 class="lesson-title">Layout & Composition</h2>
+                    <p class="lesson-desc">จัดวางภาพและข้อความให้อ่านง่ายและมีโครงสร้างที่ดี</p>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="fill-Layout" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text" id="text-Layout">0%</span>
+                    </div>
+                </div>
+                <div class="card-actions" id="actions-Layout">
+                    <a href="Layout.html" class="continue-btn" id="btn-Layout">เริ่มเรียน →</a>
+                </div>
+            </div>
+
+            <!-- บทที่ 4 -->
+            <div class="learning-card orange-theme" data-lesson-id="FontPairing" data-lesson-url="FontPairing.html">
+                <div class="card-left-img">
+                    <img src="Font.png" alt="Typography" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="status-badge" id="badge-FontPairing">ยังไม่ได้เริ่ม</span>
+                    <h2 class="lesson-title">Font Pairing</h2>
+                    <p class="lesson-desc">เลือกฟอนต์อย่างไรไม่ให้งานดูรกและเข้ากับมู้ดแอนด์โทน</p>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="fill-FontPairing" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text" id="text-FontPairing">0%</span>
+                    </div>
+                </div>
+                <div class="card-actions" id="actions-FontPairing">
+                    <a href="FontPairing.html" class="continue-btn" id="btn-FontPairing">เริ่มเรียน →</a>
+                </div>
+            </div>
+
+            <!-- บทที่ 5 -->
+            <div class="learning-card orange-theme" data-lesson-id="Creative" data-lesson-url="Creative.html">
+                <div class="card-left-img">
+                    <img src="Creative.png" alt="Idea & Brainstorming" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="status-badge" id="badge-Creative">ยังไม่ได้เริ่ม</span>
+                    <h2 class="lesson-title">Creative Idea Generation</h2>
+                    <p class="lesson-desc">ค้นหาเทคนิคสร้างไอเดียและคิดคอนเทนต์ใหม่ๆ ได้อย่างเป็นระบบ</p>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="fill-Creative" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text" id="text-Creative">0%</span>
+                    </div>
+                </div>
+                <div class="card-actions" id="actions-Creative">
+                    <a href="Creative.html" class="continue-btn" id="btn-Creative">เริ่มเรียน →</a>
+                </div>
+            </div>
+        </div>
+        <p class="empty-state-msg" id="emptyInProgressMsg" style="display: none;">คุณเรียนครบทุกบทเรียนแล้ว! สามารถดูได้ที่ส่วน Lessons Learned ด้านล่าง</p>
+    </main>
+
+    <section class="lessons-learned-section" id="completed">
+        <div class="stars-container" id="starsContainerLearned"></div>
+        <div class="learned-inner-container">
+            <div class="learned-header-box">
+                <h2 class="learned-title">Lessons Learned</h2>
+                <p class="learned-subtitle">บทเรียนที่เรียนแล้ว</p>
+            </div>
+            <div class="lessons-list" id="completedList"></div>
+            <p class="empty-state-msg learned-empty" id="emptyCompletedMsg">ยังไม่มีบทเรียนที่เรียนครบ 100% — เลื่อนอ่านบทเรียนจนถึงล่างสุดเพื่อปลดล็อกที่นี่</p>
+        </div>
+    </section>
+
+    <script src="MyLearny3.js"></script>
+</body>
+</html>

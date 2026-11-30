@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Idea Generation</title>
+    <!-- เชื่อมโยงไฟล์ CSS -->
+    <link rel="stylesheet" href="Creative2.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600;1,700&family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- ปุ่ม Bookmark ลอยติดมุมขวา -->
+    <button type="button" class="banner-bookmark-btn" id="bookmarkBtn" aria-label="Bookmark" title="บันทึกบทเรียนนี้">
+        <svg class="bookmark-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path class="book-body" d="M19 2H9c-1.1 0-2 .9-2 2v1h10c1.1 0 2 .9 2 2v13c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+            <path class="book-cover" d="M15 5H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/>
+            <path class="ribbon" d="M8 5v9l3-2.5 3 2.5V5H8z"/>
+        </svg>
+    </button>
+
+    <!-- แถบเมนูด้านบนสุด (Header / Navbar) -->
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+        <nav class="nav-links" aria-label="เมนูหลัก">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item active">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="MyLearny.html" class="nav-item">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="MyLearny.html#in-progress">• บทเรียนที่เรียนอยู่</a>
+                    <a href="MyLearny.html#completed">• บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="bookmark.html" class="nav-item">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="bookmark.html#saved">• รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="profile.html" class="nav-item">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">• ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">• แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">• ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- แบนเนอร์สีส้มกะทัดรัด + หลอดไฟ 5 ดวงหลากสี -->
+    <section class="hero-banner">
+        <h1 class="hero-title">Creative Idea Generation</h1>
+        <div class="idea-bulbs-pill" aria-hidden="true">
+            <div class="idea-bulb bulb-1">
+                <svg viewBox="0 0 80 96" width="22" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="bulb-rays" d="M8 44H2M78 44H72M16 70L10 75M64 70L70 75" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+                    <path class="bulb-glass" d="M40 6C22.5 6 11 18.5 11 33.5C11 44.5 17.5 52.5 23.5 59.5C27 63.5 28.5 67 29 70H51C51.5 67 53 63.5 56.5 59.5C62.5 52.5 69 44.5 69 33.5C69 18.5 57.5 6 40 6Z" fill="#FFD000" stroke="#222222" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M21 20C18.5 24 17 28.5 17 33.5" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+                    <path class="bulb-filament" d="M31 70C31 56 26 42 33 38C39 34.5 41 44 40 44C39 44 41 34.5 47 38C54 42 49 56 49 70" stroke="#222222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="28" y="70" width="24" height="7" rx="3" fill="#9E9E9E" stroke="#222222" stroke-width="3.5"/>
+                    <rect x="29" y="77" width="22" height="7" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="3.5"/>
+                    <path d="M32 84H48L45 90H35L32 84Z" fill="#555555" stroke="#222222" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="idea-bulb bulb-2">
+                <svg viewBox="0 0 80 96" width="22" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="bulb-rays" d="M8 44H2M78 44H72M16 70L10 75M64 70L70 75" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+                    <path class="bulb-glass" d="M40 6C22.5 6 11 18.5 11 33.5C11 44.5 17.5 52.5 23.5 59.5C27 63.5 28.5 67 29 70H51C51.5 67 53 63.5 56.5 59.5C62.5 52.5 69 44.5 69 33.5C69 18.5 57.5 6 40 6Z" fill="#38BDF8" stroke="#222222" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M21 20C18.5 24 17 28.5 17 33.5" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+                    <path class="bulb-filament" d="M31 70C31 56 26 42 33 38C39 34.5 41 44 40 44C39 44 41 34.5 47 38C54 42 49 56 49 70" stroke="#222222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="28" y="70" width="24" height="7" rx="3" fill="#9E9E9E" stroke="#222222" stroke-width="3.5"/>
+                    <rect x="29" y="77" width="22" height="7" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="3.5"/>
+                    <path d="M32 84H48L45 90H35L32 84Z" fill="#555555" stroke="#222222" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="idea-bulb bulb-3">
+                <svg viewBox="0 0 80 96" width="22" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="bulb-rays" d="M8 44H2M78 44H72M16 70L10 75M64 70L70 75" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+                    <path class="bulb-glass" d="M40 6C22.5 6 11 18.5 11 33.5C11 44.5 17.5 52.5 23.5 59.5C27 63.5 28.5 67 29 70H51C51.5 67 53 63.5 56.5 59.5C62.5 52.5 69 44.5 69 33.5C69 18.5 57.5 6 40 6Z" fill="#4ADE80" stroke="#222222" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M21 20C18.5 24 17 28.5 17 33.5" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+                    <path class="bulb-filament" d="M31 70C31 56 26 42 33 38C39 34.5 41 44 40 44C39 44 41 34.5 47 38C54 42 49 56 49 70" stroke="#222222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="28" y="70" width="24" height="7" rx="3" fill="#9E9E9E" stroke="#222222" stroke-width="3.5"/>
+                    <rect x="29" y="77" width="22" height="7" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="3.5"/>
+                    <path d="M32 84H48L45 90H35L32 84Z" fill="#555555" stroke="#222222" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="idea-bulb bulb-4">
+                <svg viewBox="0 0 80 96" width="22" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="bulb-rays" d="M8 44H2M78 44H72M16 70L10 75M64 70L70 75" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+                    <path class="bulb-glass" d="M40 6C22.5 6 11 18.5 11 33.5C11 44.5 17.5 52.5 23.5 59.5C27 63.5 28.5 67 29 70H51C51.5 67 53 63.5 56.5 59.5C62.5 52.5 69 44.5 69 33.5C69 18.5 57.5 6 40 6Z" fill="#FB7185" stroke="#222222" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M21 20C18.5 24 17 28.5 17 33.5" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+                    <path class="bulb-filament" d="M31 70C31 56 26 42 33 38C39 34.5 41 44 40 44C39 44 41 34.5 47 38C54 42 49 56 49 70" stroke="#222222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="28" y="70" width="24" height="7" rx="3" fill="#9E9E9E" stroke="#222222" stroke-width="3.5"/>
+                    <rect x="29" y="77" width="22" height="7" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="3.5"/>
+                    <path d="M32 84H48L45 90H35L32 84Z" fill="#555555" stroke="#222222" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="idea-bulb bulb-5">
+                <svg viewBox="0 0 80 96" width="22" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="bulb-rays" d="M8 44H2M78 44H72M16 70L10 75M64 70L70 75" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+                    <path class="bulb-glass" d="M40 6C22.5 6 11 18.5 11 33.5C11 44.5 17.5 52.5 23.5 59.5C27 63.5 28.5 67 29 70H51C51.5 67 53 63.5 56.5 59.5C62.5 52.5 69 44.5 69 33.5C69 18.5 57.5 6 40 6Z" fill="#C084FC" stroke="#222222" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M21 20C18.5 24 17 28.5 17 33.5" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+                    <path class="bulb-filament" d="M31 70C31 56 26 42 33 38C39 34.5 41 44 40 44C39 44 41 34.5 47 38C54 42 49 56 49 70" stroke="#222222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="28" y="70" width="24" height="7" rx="3" fill="#9E9E9E" stroke="#222222" stroke-width="3.5"/>
+                    <rect x="29" y="77" width="22" height="7" rx="3" fill="#BDBDBD" stroke="#222222" stroke-width="3.5"/>
+                    <path d="M32 84H48L45 90H35L32 84Z" fill="#555555" stroke="#222222" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- พื้นหลังดำมีดาววิบวับ + ข้อความหัวข้อภาษาไทย + รูปภาพวนลูป -->
+    <main class="idea-intro-section">
+        <div class="twinkle-stars" id="twinkleStars" aria-hidden="true"></div>
+        <div class="idea-intro-container">
+            <div class="idea-intro-text">
+                <h2>คิดคอนเทนต์ไม่ออก ใช้เทคนิคหาไอเดียแบบไหน</h2>
+                <p class="idea-desc">
+                    คือกระบวนการคิดค้นและต่อยอดไอเดียใหม่ๆ อย่างมีทิศทาง เพื่อแก้โจทย์หรือสร้างมุมมองที่น่าสนใจสำหรับงานออกแบบ โดยเริ่มจากการเปิดกว้างให้ได้หลายทางเลือก แล้วค่อยคัดและขัดเกลาให้ใช้งานได้จริง
+                </p>
+            </div>
+            <div class="idea-visual-stage" aria-live="polite">
+                <img id="ideaSlideImg" src="p1.png" alt="ภาพประกอบเทคนิคการหาไอเดีย">
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================
+         ส่วนเล่มหนังสือ 3D ทางซ้าย + กรอบเนื้อหาบทเรียนเรียงต่อเนื่องทางขวา
+         ======================================================== -->
+    <section class="book-lessons-section" id="lessons-section">
+        <div class="book-lesson-row">
+            <!-- ฝั่งซ้าย: เล่มหนังสือ 3D + ที่คั่น 4 ใบ (เลื่อนตามบทเรียน) -->
+            <div class="isometric-book-stage">
+                <div class="bookmarks-slot-area">
+                    <div class="bookmarks-3d-row">
+                        <button type="button" class="bm-long-strip bm-purple" data-lesson="1">
+                            <span class="bm-num">01</span>
+                            <span class="bm-title-text">
+                                <span>Unblock</span>
+                                <span>Your Brain</span>
+                            </span>
+                        </button>
+                        <button type="button" class="bm-long-strip bm-orange" data-lesson="2">
+                            <span class="bm-num">02</span>
+                            <span class="bm-title-text">
+                                <span>Ideation Toolkit</span>
+                                <span>&amp; Frameworks</span>
+                            </span>
+                        </button>
+                        <button type="button" class="bm-long-strip bm-green" data-lesson="3">
+                            <span class="bm-num">03</span>
+                            <span class="bm-title-text">
+                                <span>Transforming Ideas</span>
+                                <span>to Visual Content</span>
+                            </span>
+                        </button>
+                        <button type="button" class="bm-long-strip bm-yellow" data-lesson="4">
+                            <span class="bm-num">04</span>
+                            <span class="bm-title-text">
+                                <span>Interactive Workshop:</span>
+                                <span>Idea Generator Challenge</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="book-3d-shell">
+                    <div class="book-pages-top-strip"></div>
+                    <div class="book-cover-front">
+                        <div class="book-title-stamp">
+                            <span>BOOKMARK</span>
+                            <span>LESSONS</span>
+                        </div>
+                        <div class="book-doodle-ring"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ฝั่งขวา: กรอบเนื้อหาบทเรียนเรียงต่อกัน -->
+            <div class="lessons-cards-stack">
+                <article class="lesson-detail-panel lesson-frame-purple" id="lesson-detail-1">
+                    <div class="lesson-detail-badge badge-purple">บทเรียนที่ 1</div>
+                    <h3 class="lesson-detail-heading">Unblock Your Brain <br> (เข้าใจสาเหตุและทลายกำแพงความคิด)</h3>
+                    <div class="lesson-detail-block">
+                        <h4>สาเหตุสมองตัน (Creative Block) &amp; การแก้ Perfectionism Trap</h4>
+                        <p>
+                            สมองตันมักเกิดจากการพยายามคิดไอเดียที่ดีที่สุดตั้งแต่ครั้งแรก วิธีแก้คือปลดล็อกด้วยความก้าวหน้าแทนความสมบูรณ์แบบ โดยตั้งเป้าปล่อยให้ความคิดพรั่งพรูก่อน แล้วค่อยขัดเกลาทีหลัง
+                        </p>
+                    </div>
+                    <div class="lesson-detail-block">
+                        <h4>Divergent Thinking vs. Convergent Thinking</h4>
+                        <div class="thinking-mode-item border-purple">
+                            <span class="thinking-tag tag-divergent">Divergent Thinking (คิดกว้าง)</span>
+                            <p>การแตกไอเดียออกให้ได้ปริมาณเยอะที่สุดโดยไม่เพิ่งตัดสินผิดถูก</p>
+                        </div>
+                        <div class="thinking-mode-item border-purple">
+                            <span class="thinking-tag tag-convergent">Convergent Thinking (คัดกรอง)</span>
+                            <p>การนำไอเดียทั้งหมดมาจัดกลุ่ม คัดเลือกสิ่งที่ไม่เข้าท่าออก และเกลาไอเดียที่ดีที่สุดให้ตอบโจทย์จริง</p>
+                        </div>
+                    </div>
+                    <div class="lesson-end-image">
+                        <img src="Brain.jpg" alt="ภาพประกอบท้ายบทเรียนที่ 1 Unblock Your Brain">
+                    </div>
+                </article>
+
+                <article class="lesson-detail-panel lesson-frame-orange" id="lesson-detail-2">
+                    <div class="lesson-detail-badge badge-orange">บทเรียนที่ 2</div>
+                    <h3 class="lesson-detail-heading">Ideation Toolkit &amp; Frameworks <br> (4 เครื่องมือเค้นไอเดีย)</h3>
+                    <div class="lesson-detail-block">
+                        <div class="thinking-mode-item border-orange">
+                            <span class="thinking-tag tag-tool-orange">Mind Mapping</span>
+                            <p>แตกกิ่งคีย์เวิร์ดจากโจทย์หลักออกไปเรื่อยๆ เพื่อเชื่อมโยงความคิดที่คิดไม่ถึง</p>
+                        </div>
+                        <div class="thinking-mode-item border-orange">
+                            <span class="thinking-tag tag-tool-orange">SCAMPER Method</span>
+                            <p>เฟรมเวิร์ก 7 มุมมองในการดัดแปลงสิ่งเดิม (Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse)</p>
+                        </div>
+                        <div class="thinking-mode-item border-orange">
+                            <span class="thinking-tag tag-tool-orange">Moodboarding</span>
+                            <p>รวบรวมภาพ คัลเลอร์พาเลท โทนอารมณ์ และสไตล์งานมาแปะรวมกันเพื่อกำหนดทิศทาง ให้ชัดเจนก่อนลงมือ</p>
+                        </div>
+                        <div class="thinking-mode-item border-orange">
+                            <span class="thinking-tag tag-tool-orange">Crazy 8s</span>
+                            <p>บังคับเค้นไอเดียร่างภาพหรือสรุปคอนเซปต์ลงกระดาษ 8 ช่อง ช่องละ 1 นาที รวม 8 นาที เพื่อก้าวข้ามกรอบเดิมๆ</p>
+                        </div>
+                    </div>
+                    <div class="lesson-end-image">
+                        <img src="Ideation.jpg" alt="ภาพประกอบท้ายบทเรียนที่ 2 Ideation Toolkit & Frameworks">
+                    </div>
+                </article>
+
+                <article class="lesson-detail-panel lesson-frame-green" id="lesson-detail-3">
+                    <div class="lesson-detail-badge badge-green">บทเรียนที่ 3</div>
+                    <h3 class="lesson-detail-heading">Transforming Ideas to Visual Content <br> (เปลี่ยนไอเดียเป็นงานออกแบบจริง)</h3>
+                    <div class="lesson-detail-block">
+                        <h4>เปลี่ยนคีย์เวิร์ดเป็น Visual Concept</h4>
+                        <p>
+                            แปลงความหมายของคำและโจทย์ให้ออกมาเป็นสัญลักษณ์ (Symbols), โทนสี (Color Palette), ภาพประกอบ (Imagery) และอารมณ์ของการเล่าเรื่อง
+                        </p>
+                    </div>
+                    <div class="lesson-detail-block">
+                        <h4>เลือกประเภทคอนเทนต์ให้ตรงสาร (Format Matching)</h4>
+                        <div class="thinking-mode-item border-green">
+                            <span class="thinking-tag tag-tool-green">Infographic</span>
+                            <p>สำหรับข้อมูลเชิงตัวเลขหรือขั้นตอนที่ต้องการความชัดเจน</p>
+                        </div>
+                        <div class="thinking-mode-item border-green">
+                            <span class="thinking-tag tag-tool-green">Storytelling / Carousel</span>
+                            <p>สำหรับเรื่องเล่า บรรยากาศ หรือเนื้อหาหลายตอน</p>
+                        </div>
+                        <div class="thinking-mode-item border-green">
+                            <span class="thinking-tag tag-tool-green">Minimal Poster</span>
+                            <p>สำหรับสารสำคัญที่ต้องการกระแทกสายตาเพียงเดียว</p>
+                        </div>
+                    </div>
+                    <div class="lesson-end-image">
+                        <img src="Transforming.jpg" alt="ภาพประกอบท้ายบทเรียนที่ 3 Transforming Ideas to Visual Content">
+                    </div>
+                </article>
+
+                <article class="lesson-detail-panel lesson-frame-yellow" id="lesson-detail-4">
+                    <div class="lesson-detail-badge badge-yellow">บทเรียนที่ 4</div>
+                    <h3 class="lesson-detail-heading">Interactive Workshop: Idea Generator Challenge <br> (กิจกรรมฝึกคิดไอเดีย)</h3>
+                    <div class="workshop-box">
+                        <div class="workshop-box-header">
+                            <h4>ระบบสุ่มโจทย์ฉับไว (Random Prompt Generator)</h4>
+                            <button type="button" class="workshop-btn btn-yellow-action" id="randomPromptBtn">
+                                สุ่มโจทย์ใหม่
+                            </button>
+                        </div>
+                        <p class="workshop-subtext">
+                            สุ่มสเปกงานประกอบด้วย สินค้า/หัวข้อ + กลุ่มเป้าหมาย + ข้อจำกัด
+                        </p>
+                        <div class="prompt-spec-grid">
+                            <div class="prompt-spec-card">
+                                <span class="prompt-spec-label">สินค้า / หัวข้อ</span>
+                                <strong class="prompt-spec-value" id="specTopic">โปรโมตกาแฟ</strong>
+                            </div>
+                            <div class="prompt-spec-card">
+                                <span class="prompt-spec-label">กลุ่มเป้าหมาย</span>
+                                <strong class="prompt-spec-value" id="specAudience">คนนอนดึก</strong>
+                            </div>
+                            <div class="prompt-spec-card">
+                                <span class="prompt-spec-label">ข้อจำกัด</span>
+                                <strong class="prompt-spec-value" id="specConstraint">สไตล์มินิมอล</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="workshop-box">
+                        <h4>ลองใช้ 1 เครื่องมือลงแคนวาสจริง (Live Practice Canvas)</h4>
+                        <p class="workshop-subtext">
+                            เลือกใช้ Mind Map หรือ SCAMPER กรอกช่องความคิด และเลือกโทนสี/ฟอนต์เบื้องต้น เพื่อแปลงไอเดียเป็นร่างเลย์เอาต์ก่อนจบระบบบทเรียน
+                        </p>
+                        <div class="tool-switcher" role="tablist" aria-label="เลือกเครื่องมือคิดไอเดีย">
+                            <button type="button" class="tool-tab-btn active" data-tool="mindmap">
+                                Mind Map
+                            </button>
+                            <button type="button" class="tool-tab-btn" data-tool="scamper">
+                                SCAMPER
+                            </button>
+                        </div>
+                        <div class="tool-fields-panel active" id="mindmapFields">
+                            <div class="field-group">
+                                <label for="mmCenter">กิ่งหลัก / คอนเซปต์ใจกลาง</label>
+                                <input type="text" id="mmCenter" placeholder="เช่น ตื่นสดชื่นกลางดึกแบบไม่ใจสั่น">
+                            </div>
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="mmBranch1">กิ่งที่ 1: สัญลักษณ์ / ภาพ</label>
+                                    <input type="text" id="mmBranch1" placeholder="เช่น แก้วเอสเปรสโซ่ + ดวงจันทร์เสี้ยว">
+                                </div>
+                                <div class="field-group">
+                                    <label for="mmBranch2">กิ่งที่ 2: ข้อความ / พาดหัว</label>
+                                    <input type="text" id="mmBranch2" placeholder="เช่น โฟกัสต่อได้อีก 3 ชั่วโมง">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tool-fields-panel" id="scamperFields">
+                            <div class="field-grid-2">
+                                <div class="field-group">
+                                    <label for="scSubstitute">Substitute (แทนที่อะไรได้บ้าง)</label>
+                                    <input type="text" id="scSubstitute" placeholder="เช่น เปลี่ยนภาพคาเฟ่แออัดเป็นมุมโต๊ะทำงานเงียบๆ">
+                                </div>
+                                <div class="field-group">
+                                    <label for="scCombine">Combine / Modify (ผสานหรือปรับอะไร)</label>
+                                    <input type="text" id="scCombine" placeholder="เช่น ผสานโทนมืดสบายตากับตัวเลขบอกเวลา">
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label for="scReverse">Reverse / Put to another use (พลิกมุมมอง)</label>
+                                <input type="text" id="scReverse" placeholder="เช่น เสนอทางเลือกสายดึกที่ไม่เร่งรีบ">
+                            </div>
+                        </div>
+                        <div class="style-pickers-row">
+                            <div class="field-group">
+                                <label>เลือกโทนสีเบื้องต้น</label>
+                                <div class="palette-choices" id="paletteChoices">
+                                    <button type="button" class="palette-chip active" data-bg="#18181b" data-card="#27272a" data-text="#fef08a" data-accent="#facc15">
+                                        <span class="swatch-dot" style="background:#18181b;"></span>
+                                        <span>Night Minimal</span>
+                                    </button>
+                                    <button type="button" class="palette-chip" data-bg="#fffbeb" data-card="#ffffff" data-text="#1c1917" data-accent="#ea580c">
+                                        <span class="swatch-dot" style="background:#ea580c;"></span>
+                                        <span>Warm Cream</span>
+                                    </button>
+                                    <button type="button" class="palette-chip" data-bg="#ecfdf5" data-card="#ffffff" data-text="#064e3b" data-accent="#10b981">
+                                        <span class="swatch-dot" style="background:#10b981;"></span>
+                                        <span>Fresh Mint</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label for="fontChoiceSelect">เลือกฟอนต์เบื้องต้น</label>
+                                <select id="fontChoiceSelect">
+                                    <option value="'Prompt', sans-serif" selected>Prompt (โมเดิร์น อ่านง่าย)</option>
+                                    <option value="'Playfair Display', Georgia, serif">Playfair Display (คลาสสิก มีสไตล์)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="canvas-actions-row">
+                            <button type="button" class="workshop-btn btn-dark-action" id="renderLayoutBtn">
+                                แปลงเป็นร่างเลย์เอาต์บนแคนวาส
+                            </button>
+                            <span class="canvas-status-badge" id="canvasStatusBadge">พร้อมสร้างร่างเลย์เอาต์</span>
+                        </div>
+                        <div class="live-layout-canvas" id="liveLayoutCanvas">
+                            <div class="draft-poster-preview" id="draftPosterPreview">
+                                <div class="draft-meta-tag" id="draftToolTag">MIND MAP DRAFT</div>
+                                <h5 class="draft-headline" id="draftHeadline">ตื่นสดชื่นกลางดึกแบบไม่ใจสั่น</h5>
+                                <p class="draft-subline" id="draftSubline">แก้วเอสเปรสโซ่ + ดวงจันทร์เสี้ยว • โฟกัสต่อได้อีก 3 ชั่วโมง</p>
+                                <div class="draft-brief-footer" id="draftBriefFooter">
+                                    โจทย์: โปรโมตกาแฟ + คนนอนดึก + สไตล์มินิมอล
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ส่วนวิดีโอ 3 คลิป (อยู่ถัดจากบทเรียนทันที)
+         ========================================== -->
+    <section class="creative-videos-section" id="creative-videos" aria-labelledby="creativeVideosHeading">
+        <div class="creative-videos-inner">
+            <h3 class="creative-videos-title" id="creativeVideosHeading">Creative Idea Video Guides</h3>
+            <div class="youtube-grid-container">
+                <div class="youtube-card" data-video-id="UZ_peeloxAA">
+                    <div class="youtube-thumbnail-box">
+                        <img src="Nextcore.avif" alt="ปลดล็อกสมองตันและคิดไอเดียกว้างขึ้น" class="youtube-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="thumb-fallback" style="display:none;">
+                            <span>UNBLOCK IDEAS</span>
+                        </div>
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                        <span class="youtube-duration">02:00</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="Nextcore.jpg" alt="Design Up Studio" class="youtube-avatar" onerror="this.style.display='none';">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">How to generate the most Creative Ideas (even if you are not creative)</h4>
+                            <p class="youtube-channel">Nextcore</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="youtube-card" data-video-id="qD7DXMtGs1g">
+                    <div class="youtube-thumbnail-box">
+                        <img src="Awesomind.avif" alt="ใช้ Mind Map และ SCAMPER เค้นคอนเซปต์ไว" class="youtube-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="thumb-fallback" style="display:none;">
+                            <span>MIND MAP &amp; SCAMPER</span>
+                        </div>
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                        <span class="youtube-duration">02:23</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="Awesomind.jpg" alt="Creative Lab" class="youtube-avatar" onerror="this.style.display='none';">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">How to Generate the Most Creative Ideas (No Talent Required)</h4>
+                            <p class="youtube-channel">Awesomind</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="youtube-card" data-video-id="2j0eNzcJCIw">
+                    <div class="youtube-thumbnail-box">
+                        <img src="AlsoNut.avif" alt="แปลงไอเดียเป็น Visual Content ให้ตรงโจทย์" class="youtube-thumb" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="thumb-fallback" style="display:none;">
+                            <span>VISUAL CONCEPTS</span>
+                        </div>
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                        <span class="youtube-duration">08:50</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="AlsoNut.jpg" alt="Visual Craft" class="youtube-avatar" onerror="this.style.display='none';">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">Never Worry about "Creativity" Again.</h4>
+                            <p class="youtube-channel">AlsoNut</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal เล่นวิดีโอพร้อม Timestamps และ Key Takeaways -->
+    <div id="videoPlayerModal" class="video-modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle">
+        <div class="video-modal-container layout-landscape" id="videoModalContainer">
+            <button type="button" class="video-modal-close" id="closeVideoModalBtn" aria-label="ปิดหน้าต่างวิดีโอ">&times;</button>
+            <div class="video-player-side">
+                <div class="video-frame-wrapper" id="videoFrameWrapper">
+                    <video id="localVideoPlayer" controls playsinline preload="metadata">
+                        เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+                    </video>
+                </div>
+            </div>
+            <div class="video-sidebar-side">
+                <h3 id="modalVideoTitle" class="modal-v-title">ชื่อวิดีโอ</h3>
+                <p id="modalVideoChannel" class="modal-v-channel">ชื่อช่อง</p>
+                <div>
+                    <a id="youtubeExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="youtube-external-btn">
+                        ▶ เปิดดูบน YouTube ↗
+                    </a>
+                </div>
+                <hr class="modal-divider">
+                <div class="timestamps-section">
+                    <h4><span class="icon">⏱️</span> ช่วงเวลาสำคัญ (Interactive Timestamps)</h4>
+                    <ul id="timestampList" class="timestamp-list"></ul>
+                </div>
+                <div class="takeaways-section">
+                    <h4><span class="icon">💡</span> ข้อสรุปสำคัญ (Key Takeaways)</h4>
+                    <ul id="takeawayList" class="takeaway-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มกลับไปดูความคืบหน้าใน My Learny -->
+    <div class="back-to-mylearny-wrap">
+        <a href="MyLearny.html" class="back-to-mylearny-btn">ดูความคืบหน้าใน My Learny &rarr;</a>
+    </div>
+
+    <!-- แถบล่าง (Footer พื้นหลังสีดำมีดาววิบวับ) -->
+    <footer class="footer-section">
+        <div class="stars-container" id="starsContainerFooter"></div>
+        <div class="footer-inner-container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">Start a Conversation</h3>
+                    <a href="mailto:hello@designup.com" class="footer-email-link">
+                        <span class="footer-plus-icon">+</span>
+                        Email Me
+                    </a>
+                </div>
+                <div class="footer-nav-col">
+                    <a href="DesignUp.html">HOME</a>
+                    <a href="ColorMatching.html">LESSON</a>
+                    <a href="MyLearny.html">MY LEARNY</a>
+                    <a href="profile.html">PROFILE</a>
+                </div>
+                <div class="footer-contact-col">
+                    <p>123-456-7890</p>
+                    <p>hello@designup.com</p>
+                    <p>Bangkok, Thailand 10110</p>
+                </div>
+                <div class="footer-meta-col">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Accessibility Statement</a>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-brand-mark">
+                <h2>DESIGN <span>up!</span></h2>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 by Design Up! . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- เชื่อมโยงไฟล์ JavaScript -->
+    <script src="Creative3.js"></script>
+</body>
+</html>

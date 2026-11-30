@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout & Composition</title>
+    <!-- เชื่อมโยงไฟล์ CSS -->
+    <link rel="stylesheet" href="Layout2.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- ปุ่ม Bookmark ลอยติดมุมขวา -->
+    <button
+        type="button"
+        class="banner-bookmark-btn"
+        id="bookmarkBtn"
+        aria-label="Bookmark"
+        title="บันทึกบทเรียนนี้"
+    >
+        <svg class="bookmark-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path class="book-body" d="M19 2H9c-1.1 0-2 .9-2 2v1h10c1.1 0 2 .9 2 2v13c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+            <path class="book-cover" d="M15 5H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z" />
+            <path class="ribbon" d="M8 5v9l3-2.5 3 2.5V5H8z" />
+        </svg>
+    </button>
+    <!-- แถบเมนูด้านบนสุด (Header / Navbar) -->
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff" />
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff" />
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item active" aria-expanded="false">
+                    Lesson <span class="arrow-down">▾</span>
+                </a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable" aria-expanded="false">
+                    My Learny <span class="arrow-down">▾</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="MyLearny.html#in-progress">• บทเรียนที่เรียนอยู่</a>
+                    <a href="MyLearny.html#completed">• บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable" aria-expanded="false">
+                    BookMark <span class="arrow-down">▾</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="bookmark.html#saved">• รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable" aria-expanded="false">
+                    Profile <span class="arrow-down">▾</span>
+                </a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">• ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">• แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">• ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- แถบสีไล่ระดับ + หัวข้อ + ตัวต่อสลับเล็ก-ใหญ่ขยับดุกดิก -->
+    <section class="layout-hero-banner" aria-label="Layout & Composition Banner">
+        <div class="layout-hero-inner">
+            <h1 class="layout-hero-title">Layout &amp; Composition</h1>
+            <div class="block-strip" aria-hidden="true">
+                <!-- ตัวต่อเล็ก (สีฟ้า) -->
+                <svg class="isometric-block size-sm wiggle-1" viewBox="0 0 110 110" fill="none">
+                    <polygon points="55,14 94,36 55,58 16,36" fill="#5b9ee8" />
+                    <polygon points="16,36 55,58 55,98 16,76" fill="#3a7bd5" />
+                    <polygon points="94,36 55,58 55,98 94,76" fill="#2c63b5" />
+                </svg>
+                <!-- ตัวต่อใหญ่ (สีเขียวรูปทรง L) -->
+                <svg class="isometric-block size-lg wiggle-2" viewBox="0 0 150 130" fill="none">
+                    <polygon points="48,14 82,33 48,52 14,33" fill="#92db48" />
+                    <polygon points="14,33 48,52 48,86 14,67" fill="#76c42d" />
+                    <polygon points="48,52 82,33 82,67 48,86" fill="#5da61e" />
+                    <polygon points="82,33 116,52 82,71 48,52" fill="#9be352" />
+                    <polygon points="48,52 82,71 82,105 48,86" fill="#76c42d" />
+                    <polygon points="116,52 82,71 82,105 116,86" fill="#5da61e" />
+                    <polygon points="116,52 138,64 104,83 82,71" fill="#88d13e" />
+                    <polygon points="82,71 104,83 104,117 82,105" fill="#6bb825" />
+                    <polygon points="138,64 104,83 104,117 138,98" fill="#529917" />
+                </svg>
+                <!-- ตัวต่อเล็ก (สีเหลือง) -->
+                <svg class="isometric-block size-sm wiggle-3" viewBox="0 0 110 110" fill="none">
+                    <polygon points="55,18 92,39 55,60 18,39" fill="#f7dc48" />
+                    <polygon points="18,39 55,60 55,96 18,75" fill="#e5c124" />
+                    <polygon points="92,39 55,60 55,96 92,75" fill="#c9a514" />
+                </svg>
+                <!-- ตัวต่อใหญ่ (สีส้มทองรูปทรงขั้นบันได) -->
+                <svg class="isometric-block size-lg wiggle-4" viewBox="0 0 150 130" fill="none">
+                    <polygon points="76,12 112,32 76,52 40,32" fill="#ffb838" />
+                    <polygon points="40,32 76,52 76,86 40,66" fill="#f29d1b" />
+                    <polygon points="112,32 76,52 76,86 112,66" fill="#d9820d" />
+                    <polygon points="40,48 76,68 40,88 4,68" fill="#ffc24d" />
+                    <polygon points="4,68 40,88 40,120 4,100" fill="#f29d1b" />
+                    <polygon points="76,68 40,88 40,120 76,100" fill="#d9820d" />
+                </svg>
+                <!-- ตัวต่อเล็ก (สีแดงปะการัง) -->
+                <svg class="isometric-block size-sm wiggle-5" viewBox="0 0 110 110" fill="none">
+                    <polygon points="55,16 92,37 55,58 18,37" fill="#ff7a6b" />
+                    <polygon points="18,37 55,58 55,95 18,74" fill="#f25c4b" />
+                    <polygon points="92,37 55,58 55,95 92,74" fill="#d44333" />
+                </svg>
+                <!-- ตัวต่อใหญ่ (สีส้มแดงรูปทรงกากบาท) -->
+                <svg class="isometric-block size-lg wiggle-6" viewBox="0 0 150 130" fill="none">
+                    <polygon points="75,14 108,33 75,52 42,33" fill="#ff8473" />
+                    <polygon points="42,33 75,52 75,84 42,65" fill="#f05d4d" />
+                    <polygon points="108,33 75,52 75,84 108,65" fill="#cf4334" />
+                    <polygon points="42,48 75,67 42,86 9,67" fill="#ff8f80" />
+                    <polygon points="9,67 42,86 42,116 9,97" fill="#f05d4d" />
+                    <polygon points="141,67 108,86 108,116 141,97" fill="#cf4334" />
+                    <polygon points="108,48 141,67 108,86 75,67" fill="#ff7866" />
+                </svg>
+            </div>
+        </div>
+    </section>
+    <!-- แถบสีดำมีดาววิบวับ + ข้อความ + รูปทรงสี่เหลี่ยมหมุนหลายด้าน -->
+    <section class="dark-showcase-band" aria-label="ภาพรวมการจัดวางภาพและข้อความ">
+        <div class="twinkle-stars-layer" id="twinkleStarsLayer" aria-hidden="true"></div>
+        <div class="dark-showcase-inner">
+            <div class="dark-showcase-text">
+                <h2 class="dark-showcase-heading">จัดวางภาพและข้อความให้อ่าน</h2>
+                <p class="dark-showcase-desc">
+                    การจัดวางองค์ประกอบต่างๆ ทั้งภาพ ข้อความ รูปทรง และพื้นที่ว่าง ให้อยู่บนหน้ากระดาษหรือหน้าจออย่างเป็นระบบ เพื่อนำสายตาผู้ดูและสื่อสารสาระสำคัญได้อย่างมีประสิทธิภาพ
+                </p>
+            </div>
+            <div
+                class="rubik-planes-stage"
+                id="rubikPlanesStage"
+                tabindex="0"
+                role="button"
+                aria-label="รูปทรงสี่เหลี่ยมหมุนหลายด้าน วางเมาส์หรือแตะเพื่อขยายตัวออก"
+            >
+                <div class="rubik-cube-3d">
+                    <div class="rubik-face face-front">
+                        <span class="plane plane-yellow has-label">GRID</span>
+                        <span class="plane plane-orange has-label">ALIGN</span>
+                        <span class="plane plane-teal has-label">SPACE</span>
+                        <span class="plane plane-crimson"></span>
+                        <span class="plane plane-blue has-label">FLOW</span>
+                        <span class="plane plane-amber"></span>
+                        <span class="plane plane-violet"></span>
+                        <span class="plane plane-lime has-label">SCALE</span>
+                        <span class="plane plane-sky"></span>
+                    </div>
+                    <div class="rubik-face face-back">
+                        <span class="plane plane-blue"></span>
+                        <span class="plane plane-yellow has-label">GRID</span>
+                        <span class="plane plane-crimson"></span>
+                        <span class="plane plane-teal has-label">SPACE</span>
+                        <span class="plane plane-sky"></span>
+                        <span class="plane plane-violet"></span>
+                    </div>
+                    <div class="rubik-face face-right">
+                        <span class="plane plane-crimson"></span>
+                        <span class="plane plane-orange has-label">ALIGN</span>
+                        <span class="plane plane-blue"></span>
+                        <span class="plane plane-yellow"></span>
+                        <span class="plane plane-lime"></span>
+                        <span class="plane plane-amber"></span>
+                    </div>
+                    <div class="rubik-face face-left">
+                        <span class="plane plane-teal"></span>
+                        <span class="plane plane-yellow"></span>
+                        <span class="plane plane-orange"></span>
+                        <span class="plane plane-blue has-label">FLOW</span>
+                        <span class="plane plane-violet"></span>
+                        <span class="plane plane-sky"></span>
+                    </div>
+                    <div class="rubik-face face-top">
+                        <span class="plane plane-blue"></span>
+                        <span class="plane plane-orange"></span>
+                        <span class="plane plane-teal"></span>
+                        <span class="plane plane-amber has-label">SCALE</span>
+                        <span class="plane plane-lime"></span>
+                    </div>
+                    <div class="rubik-face face-bottom">
+                        <span class="plane plane-crimson"></span>
+                        <span class="plane plane-yellow"></span>
+                        <span class="plane plane-blue"></span>
+                        <span class="plane plane-violet"></span>
+                        <span class="plane plane-sky"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- เสาป้ายบอกทางฝั่งซ้าย + เนื้อหาบทเรียนฝั่งขวา -->
+    <section class="lesson-navigation-section" aria-label="บทเรียนการจัดวางภาพและข้อความ">
+        <div class="lesson-nav-container">
+            <aside class="signpost-wrapper" aria-label="สารบัญ 5 บทเรียน">
+                <div class="signpost-pole">
+                    <div class="signpost-top-cap"></div>
+                    <a href="#topic-visual-hierarchy" class="signpost-item signpost-blue">
+                        <span class="signpost-text">Visual Hierarchy</span>
+                    </a>
+                    <a href="#topic-grid-alignment" class="signpost-item signpost-orange">
+                        <span class="signpost-text">Grid System &amp; Alignment</span>
+                    </a>
+                    <a href="#topic-proximity-grouping" class="signpost-item signpost-green">
+                        <span class="signpost-text">Proximity &amp; Grouping</span>
+                    </a>
+                    <a href="#topic-whitespace" class="signpost-item signpost-purple">
+                        <span class="signpost-text">Whitespace / Negative Space</span>
+                    </a>
+                    <a href="#topic-reading-flow" class="signpost-item signpost-yellow">
+                        <span class="signpost-text">Reading Flow &amp; Focal Point</span>
+                    </a>
+                    <div class="signpost-base"></div>
+                </div>
+            </aside>
+            <div class="lesson-side-content">
+                <div id="topic-visual-hierarchy" class="topic-anchor vh-split-layout">
+                    <div class="vh-text-col">
+                        <h3 class="vh-title">Visual Hierarchy (ลำดับความสำคัญ)</h3>
+                        <p class="vh-quote">“บังคับทิศทางสายตา ด้วยความต่างขององค์ประกอบ”</p>
+                        <p class="vh-paragraph">
+                            เป็นการสร้าง จุดสะดุดตาแรก แล้วค่อย ๆ นำสายตาผู้ดูไปอ่านข้อมูลรองตามลำดับ โดยใช้ ขนาดที่ต่างกันชัดเจน (ใหญ่ ไป เล็ก) หรือ สีที่เด่นกว่า เพื่อให้คนอ่านรับรู้เนื้อหาสำคัญได้ทันทีโดยไม่ต้องคิด
+                        </p>
+                        <p class="vh-line">
+                            <strong>นิยาม:</strong> จัดขนาด ความหนา และสี เพื่อบอกคนดูว่า &quot;ควรอ่านอะไรก่อน-หลัง&quot;
+                        </p>
+                        <p class="vh-line">
+                            <strong>สรุปสั้น:</strong> ตัวใหญ่สุด = หัวข้อหลัก, ตัวปานกลาง = หัวข้อย่อย, ตัวเล็กสุด = รายละเอียด
+                        </p>
+                    </div>
+                    <figure class="vh-single-frame">
+                        <img src="Visual.jpg" alt="ตัวอย่าง Visual Hierarchy">
+                    </figure>
+                </div>
+                <div id="topic-grid-alignment" class="topic-anchor grid-glass-card">
+                    <figure class="grid-single-frame">
+                        <img src="Grid.jpg" alt="ตัวอย่าง Grid System & Alignment">
+                    </figure>
+                    <div class="grid-text-col">
+                        <h3 class="grid-title">Grid System &amp; Alignment (กริดและการจัดแนว)</h3>
+                        <p class="grid-quote">“วางโครงให้ตรงแนว เพื่อคุมระเบียบให้ทั้งหน้า”</p>
+                        <p class="grid-paragraph">
+                            เป็นการใช้เส้นไกด์หรือคอลัมน์เป็นโครงร่างล่องหน เพื่อจัดวางรูปภาพ หัวข้อ และข้อความให้อยู่ในแนวเดียวกันและมีระยะห่างสม่ำเสมอ ช่วยให้หน้าเว็บหรือโปสเตอร์ดูเป็นระบบ สบายตา และอ่านตามได้ง่ายขึ้น
+                        </p>
+                        <p class="grid-line">
+                            <strong>นิยาม:</strong> การใช้เส้นโครงสร้าง (Grid) ช่วยวางภาพและข้อความให้ตรงแนวกัน
+                        </p>
+                        <p class="grid-line">
+                            <strong>สรุปสั้น:</strong> ล็อคขอบองค์ประกอบให้ตรงกัน ช่วยให้หน้างานดูเรียบร้อย สบายตา ไม่กระจัดกระจาย
+                        </p>
+                    </div>
+                </div>
+                <div id="topic-proximity-grouping" class="topic-anchor prox-split-layout">
+                    <div class="prox-text-col">
+                        <h3 class="prox-title">Proximity &amp; Grouping (ระยะห่างและการจัดกลุ่ม)</h3>
+                        <p class="prox-quote">“เว้นระยะบอกความสัมพันธ์ สิ่งไหนคู่กันจับอยู่วอร์ดเดียวกัน”</p>
+                        <p class="prox-paragraph">
+                            เป็นการใช้ ระยะห่าง เป็นตัวแบ่งกลุ่มข้อมูล โดยดึงองค์ประกอบที่เกี่ยวข้องกัน เช่น ภาพกับคำอธิบาย หรือหัวข้อกับเนื้อหา มาวางชิดกันเป็นก้อนเดียว และเว้นช่องว่างเพิ่มขึ้นเมื่อเปลี่ยนหัวข้อใหม่ เพื่อให้คนอ่านเข้าใจโครงสร้างเนื้อหาได้ทันทีโดยไม่ต้องเดา
+                        </p>
+                        <p class="prox-line">
+                            <strong>นิยาม:</strong> วางสิ่งที่เนื้อหาเกี่ยวข้องกันไว้ ใกล้กัน และแยกสิ่งที่ไม่เกี่ยวข้องกันออกไป
+                        </p>
+                        <p class="prox-line">
+                            <strong>สรุปสั้น:</strong> จับคู่รูปภาพกับคำอธิบายให้อยู่เป็นชุดเดียวกัน เพื่อไม่ให้ผู้อ่านสับสน
+                        </p>
+                    </div>
+                    <figure class="prox-single-frame">
+                        <img src="Proximity.png" alt="ตัวอย่าง Proximity & Grouping">
+                    </figure>
+                </div>
+                <div id="topic-whitespace" class="topic-anchor ws-glass-card">
+                    <figure class="ws-single-frame">
+                        <img src="Whitespace.jpg" alt="ตัวอย่าง Whitespace / Negative Space">
+                    </figure>
+                    <div class="ws-text-col">
+                        <h3 class="ws-title">Whitespace / Negative Space (พื้นที่ว่างพักสายตา)</h3>
+                        <p class="ws-quote">“เปิดพื้นที่ให้งานได้หายใจ ยิ่งว่างมาก จุดเด่นยิ่งชัด”</p>
+                        <p class="ws-paragraph">
+                            เป็นการใช้ พื้นที่ว่าง เป็นองค์ประกอบหลักในการสร้างจังหวะผ่อนคลาย ช่วยแยกส่วนเนื้อหาไม่ให้เบียดแน่นจนล้าสายตา พร้อมช่วยขับให้ข้อความหรือภาพหลักที่อยู่ตรงกลางโดดเด่นขึ้นมาทันที
+                        </p>
+                        <p class="ws-line">
+                            <strong>นิยาม:</strong> เว้นระยะห่างรอบองค์ประกอบ เพื่อไม่ให้หน้างานดูแน่นหรืออึดอัดเกินไป
+                        </p>
+                        <p class="ws-line">
+                            <strong>สรุปสั้น:</strong> พื้นที่ว่างช่วยให้งานดูคลีน อ่านง่ายสบายตา และช่วยดันจุดเด่นให้ชัดขึ้น
+                        </p>
+                    </div>
+                </div>
+                <div id="topic-reading-flow" class="topic-anchor rf-split-layout">
+                    <div class="rf-text-col">
+                        <h3 class="rf-title">Reading Flow &amp; Focal Point (จังหวะสายตาและจุดโฟกัส)</h3>
+                        <p class="rf-quote">“วางจุดหยุดสะดุดตา แล้วลากสายตาให้อ่านต่อจนจบ”</p>
+                        <p class="rf-paragraph">
+                            เป็นการสร้าง จุดโฟกัส ด้วยภาพหรือสีเพื่อสะกดสายตาในแวบแรก แล้วใช้วิธีจัดวางทิศทางข้อความตามธรรมชาติการอ่าน (เช่น ซ้ายไปขวา หรือบนลงล่าง) เพื่อนำทางผู้ดูให้อ่านรายละเอียดและไปจบที่ปุ่มแอ็กชัน ได้อย่างลื่นไหล ไม่หลุดโฟกัส
+                        </p>
+                        <p class="rf-line">
+                            <strong>นิยาม:</strong> วางองค์ประกอบให้นำสายตาตามธรรมชาติ เช่น Z-Pattern หรือ F-Pattern พร้อมสร้างจุดหยุดสายตา
+                        </p>
+                        <p class="rf-line">
+                            <strong>สรุปสั้น:</strong> ดึงดูดสายตาด้วยภาพหรือปุ่มเด่น แล้วนำทางคนดูให้อ่านเนื้อหาถัดไปได้อย่างราบรื่น
+                        </p>
+                    </div>
+                    <figure class="rf-single-frame">
+                        <img src="Reading.jpg" alt="ตัวอย่าง Reading Flow & Focal Point">
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="page-container">
+        <section class="poster-videos-section" id="poster-videos" aria-labelledby="posterVideosHeading">
+            <div class="poster-videos-inner">
+                <h3 class="poster-videos-title" id="posterVideosHeading">Recommended Layout &amp; Composition Videos</h3>
+                <div class="youtube-grid-container">
+                    <div class="youtube-card" data-video-id="a5KYlHNKQB8" data-aspect="landscape">
+                        <div class="youtube-thumbnail-box">
+                            <img src="Layout.avif" alt="เริ่มต้นการออกแบบกราฟิก: เลย์เอาต์และองค์ประกอบ" class="youtube-thumb">
+                            <div class="youtube-play-badge">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </div>
+                            <span class="youtube-duration">05:14</span>
+                        </div>
+                        <div class="youtube-info">
+                            <img src="LearnFree.jpg" alt="LearnFree" class="youtube-avatar">
+                            <div class="youtube-text-group">
+                                <h4 class="youtube-title">เริ่มต้นการออกแบบกราฟิก: เลย์เอาต์และองค์ประกอบ</h4>
+                                <p class="youtube-channel">LearnFree</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="youtube-card" data-video-id="MYlgj1hwcYw" data-aspect="landscape">
+                        <div class="youtube-thumbnail-box">
+                            <img src="7Rules.avif" alt="7 Rules of Cinematic Framing and Composition" class="youtube-thumb">
+                            <div class="youtube-play-badge">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </div>
+                            <span class="youtube-duration">9:28</span>
+                        </div>
+                        <div class="youtube-info">
+                            <img src="KellanReck.jpg" alt="Kellan Reck" class="youtube-avatar">
+                            <div class="youtube-text-group">
+                                <h4 class="youtube-title">7 Rules of Cinematic Framing and Composition</h4>
+                                <p class="youtube-channel">Kellan Reck</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="youtube-card" data-video-id="PKfZ1gnVJ44" data-aspect="landscape">
+                        <div class="youtube-thumbnail-box">
+                            <img src="FULL.avif" alt="The FULL 2026 Guide To Layout & Composition For Designers!" class="youtube-thumb">
+                            <div class="youtube-play-badge">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </div>
+                            <span class="youtube-duration">30:55</span>
+                        </div>
+                        <div class="youtube-info">
+                            <img src="Satori.jpg" alt="Satori Graphics" class="youtube-avatar">
+                            <div class="youtube-text-group">
+                                <h4 class="youtube-title">The FULL 2026 Guide To Layout &amp; Composition For Designers!</h4>
+                                <p class="youtube-channel">Satori Graphics</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Activity: ปริศนาจับคู่เส้นไกด์ -->
+        <section id="activity-reverse-guide" class="guide-detective-section" aria-label="Activity ปริศนาจับคู่เส้นไกด์">
+            <div class="guide-detective-header">
+                <span class="guide-badge">REVERSE-ENGINEER THE GUIDE</span>
+                <h2 class="guide-detective-title">ปริศนาจับคู่เส้นไกด์</h2>
+                <p class="guide-detective-subtitle">ดูทิศทางสายตา ทายเส้นไกด์ แล้วลองลากจุดเด่นขยับดู</p>
+                <div class="case-switcher" role="tablist" aria-label="เลือกโจทย์">
+                    <button type="button" class="case-tab active" data-case="poster" role="tab" aria-selected="true">
+                        โปสเตอร์นิทรรศการ
+                    </button>
+                    <button type="button" class="case-tab" data-case="photo" role="tab" aria-selected="false">
+                        ภาพถ่ายสมมาตร
+                    </button>
+                </div>
+            </div>
+            <div class="guide-detective-grid">
+                <div class="detective-board-wrap">
+                    <div class="detective-canvas" id="detectiveCanvas">
+                        <svg class="guide-overlay-svg" id="guideOverlaySvg" viewBox="0 0 400 460" aria-hidden="true">
+                            <g class="guide-layer" data-guide="golden-spiral">
+                                <path d="M 390 450 A 260 260 0 0 0 130 190 A 160 160 0 0 0 290 350 A 100 100 0 0 0 190 250 A 60 60 0 0 0 250 190" fill="none" stroke="#ffcf40" stroke-width="3" stroke-linecap="round" />
+                                <circle cx="235" cy="215" r="7" fill="#ff6b00" stroke="#ffffff" stroke-width="2" />
+                            </g>
+                            <g class="guide-layer" data-guide="symmetry">
+                                <line x1="200" y1="14" x2="200" y2="446" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6" />
+                                <circle cx="200" cy="185" r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+                            </g>
+                            <g class="guide-layer" data-guide="rule-of-thirds">
+                                <line x1="133" y1="10" x2="133" y2="450" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 5" />
+                                <line x1="266" y1="10" x2="266" y2="450" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 5" />
+                                <line x1="10" y1="156" x2="390" y2="156" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 5" />
+                                <line x1="10" y1="303" x2="390" y2="303" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 5" />
+                            </g>
+                            <g class="guide-layer" data-guide="diagonal-lines">
+                                <line x1="24" y1="436" x2="376" y2="24" stroke="#f472b6" stroke-width="3" stroke-dasharray="8 6" />
+                            </g>
+                        </svg>
+                        <div class="draggable-piece focal-piece" id="pieceFocal" title="ลากจุดเด่น">
+                            <div class="focal-visual"></div>
+                        </div>
+                        <div class="draggable-piece headline-piece" id="pieceHeadline" title="ลากพาดหัว">
+                            <div class="headline-text" id="headlineText">LIGHT &amp; SPACE</div>
+                        </div>
+                        <div class="draggable-piece caption-piece" id="pieceCaption" title="ลากคำบรรยาย">
+                            <p class="caption-text" id="captionText">นิทรรศการแสงและพื้นที่ว่าง • 12–28 ธ.ค.</p>
+                        </div>
+                    </div>
+                    <div class="board-status-bar">
+                        <span class="balance-badge" id="balanceStatusBadge">สมดุลพอดี</span>
+                        <button type="button" class="reset-board-btn" id="resetBoardBtn">คืนตำแหน่งเดิม</button>
+                    </div>
+                </div>
+                <div class="detective-steps-panel">
+                    <div class="step-card">
+                        <span class="step-num">1</span>
+                        <div class="step-body">
+                            <h3 class="step-heading">มองทิศทางสายตา</h3>
+                            <p class="step-hint" id="gazeClueText">จุดเด่น → พาดหัวใหญ่ → คำบรรยายมุมล่าง</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">2</span>
+                        <div class="step-body">
+                            <h3 class="step-heading">ทายเส้นไกด์ &amp; เปิดดู</h3>
+                            <div class="guess-options" id="guessOptions">
+                                <button type="button" class="guess-btn" data-guess="golden-spiral">Golden Spiral</button>
+                                <button type="button" class="guess-btn" data-guess="symmetry">Symmetry</button>
+                                <button type="button" class="guess-btn" data-guess="rule-of-thirds">Rule of Thirds</button>
+                                <button type="button" class="guess-btn" data-guess="diagonal-lines">Diagonal</button>
+                            </div>
+                            <div class="guide-toggle-row">
+                                <button type="button" class="toggle-guide-btn" id="toggleGuideBtn" aria-pressed="false">
+                                    เปิดเส้นไกด์
+                                </button>
+                                <span class="guess-feedback" id="guessFeedback">เลือกคำตอบเพื่อทาย</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">3</span>
+                        <div class="step-body">
+                            <h3 class="step-heading">ลองลากจุดเด่นออกจากเส้น</h3>
+                            <p class="shift-feedback-box" id="shiftFeedbackBox">
+                                ลากวงกลมจุดเด่นหรือพาดหัวไปวางจุดอื่น แล้วลากกลับมา
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ปุ่มกลับไปดูความคืบหน้าใน My Learny -->
+        <div class="back-to-mylearny-wrap">
+            <a href="MyLearny.html" class="back-to-mylearny-btn">
+                ดูความคืบหน้าใน My Learny &rarr;
+            </a>
+        </div>
+    </main>
+    <!-- หน้าต่างเล่นวิดีโอแบบ Modal พร้อม Interactive Timestamps และ Key Takeaways -->
+    <div
+        id="videoPlayerModal"
+        class="video-modal-overlay"
+        style="display: none;"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalVideoTitle"
+    >
+        <div class="video-modal-container layout-landscape" id="videoModalContainer">
+            <button type="button" class="video-modal-close" id="closeVideoModalBtn" aria-label="ปิดหน้าต่างวิดีโอ">&times;</button>
+            <div class="video-player-side">
+                <div class="video-frame-wrapper" id="videoFrameWrapper">
+                    <video id="localVideoPlayer" controls playsinline preload="metadata">
+                        เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+                    </video>
+                </div>
+            </div>
+            <div class="video-sidebar-side">
+                <h3 id="modalVideoTitle" class="modal-v-title">ชื่อวิดีโอ</h3>
+                <p id="modalVideoChannel" class="modal-v-channel">ชื่อช่อง</p>
+                <div>
+                    <a id="youtubeExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="youtube-external-btn">
+                        ▶ เปิดดูบน YouTube ↗
+                    </a>
+                </div>
+                <hr class="modal-divider">
+                <div class="timestamps-section">
+                    <h4><span class="icon">⏱️</span> ช่วงเวลาสำคัญ (Interactive Timestamps)</h4>
+                    <ul id="timestampList" class="timestamp-list"></ul>
+                </div>
+                <div class="takeaways-section">
+                    <h4><span class="icon">💡</span> ข้อสรุปสำคัญ (Key Takeaways)</h4>
+                    <ul id="takeawayList" class="takeaway-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- แถบล่าง (Footer) -->
+    <footer class="footer-section">
+        <div class="stars-container" id="starsContainerFooter"></div>
+        <div class="footer-inner-container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">Start a Conversation</h3>
+                    <a href="mailto:hello@designup.com" class="footer-email-link">
+                        <span class="footer-plus-icon">+</span>
+                        Email Me
+                    </a>
+                </div>
+                <div class="footer-nav-col">
+                    <a href="DesignUp.html">HOME</a>
+                    <a href="ColorMatching.html">LESSON</a>
+                    <a href="MyLearny.html">MY LEARNY</a>
+                    <a href="profile.html">PROFILE</a>
+                </div>
+                <div class="footer-contact-col">
+                    <p>123-456-7890</p>
+                    <p>hello@designup.com</p>
+                    <p>Bangkok, Thailand 10110</p>
+                </div>
+                <div class="footer-meta-col">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Accessibility Statement</a>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-brand-mark">
+                <h2>DESIGN <span>up!</span></h2>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 by Design Up! . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- เชื่อมโยงไฟล์ JavaScript -->
+    <script src="Layout3.js"></script>
+</body>
+</html>

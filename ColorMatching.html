@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Design Up! - แพลตฟอร์มเรียนรู้เทคนิคการออกแบบ สร้างสรรค์ไอเดีย และพัฒนาทักษะสื่อดิจิทัล">
+    <title>Color Matching</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="ColorMatching2.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- ปุ่ม Bookmark ลอยติดมุมขวา -->
+    <button type="button" class="banner-bookmark-btn" id="bookmarkBtn" aria-label="Bookmark" title="บันทึกและไปยังหน้า Bookmark">
+        <svg class="bookmark-icon" viewBox="0 0 24 24" width="26" height="26">
+            <path class="book-body" d="M19 2H9c-1.1 0-2 .9-2 2v1h10c1.1 0 2 .9 2 2v13c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+            <path class="book-cover" d="M15 5H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/>
+            <path class="ribbon" d="M8 5v9l3-2.5 3 2.5V5H8z"/>
+        </svg>
+    </button>
+
+    <!-- แถบเมนูด้านบน -->
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+
+        <!-- ปุ่มเมนูแฮมเบอร์เกอร์สำหรับมือถือ -->
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนู" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item active">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="mylearny.html" class="nav-item">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="mylearny.html#in-progress">บทเรียนที่เรียนอยู่</a>
+                    <a href="mylearny.html#completed">บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="bookmark.html" class="nav-item" id="navBookmarkLink">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="bookmark.html#saved">รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="profile.html" class="nav-item">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ส่วน Banner Color Match -->
+    <section class="color-match-banner">
+        <h1 class="banner-title fade-in-element">Color Match</h1>
+        <div class="banner-swatches fade-in-element delay-1">
+            <span class="swatch s-1" style="background-color: #014421;"></span>
+            <span class="swatch s-2" style="background-color: #A6C698;"></span>
+            <span class="swatch s-3" style="background-color: #5A3711;"></span>
+            <span class="swatch s-4" style="background-color: #F5EBD0;"></span>
+            <span class="swatch s-5" style="background-color: #F6757A;"></span>
+            <span class="swatch s-6" style="background-color: #FACBAA;"></span>
+        </div>
+    </section>
+
+    <!-- ส่วนพื้นหลังสีดำมีดาว + วงล้อสี 12 ช่อง -->
+    <section class="dark-intro-section">
+        <div class="stars-container" id="starsContainer2"></div>
+        <div class="intro-container">
+            <div class="intro-text">
+                <p class="fade-in-element delay-2">
+                    เรียนรู้เทคนิคการจับคู่สีที่จะช่วยให้งานออกแบบของคุณดูโดดเด่นและมีสไตล์มากขึ้น!
+                    <br class="hide-on-mobile">มาทำความรู้จักกับวงล้อสี (Color Wheel)
+                </p>
+                <p class="intro-desc-sub fade-in-element delay-3">
+                    การเลือกใช้โทนสีที่เข้ากัน และการสร้าง Color Palette ที่ลงตัว พร้อมค้นหาเฉดสีที่ใช่และเรียนรู้วิธีใช้สีให้เหมาะกับงานแต่ละประเภท
+                </p>
+            </div>
+            <div class="color-wheel-wrapper fade-in-element delay-2">
+                <div class="color-wheel-container">
+                    <div class="color-wheel">
+                        <div class="wheel-slice" style="--rot: 0deg; background-color: #e60012;"></div>
+                        <div class="wheel-slice" style="--rot: 30deg; background-color: #f35800;"></div>
+                        <div class="wheel-slice" style="--rot: 60deg; background-color: #f7931e;"></div>
+                        <div class="wheel-slice" style="--rot: 90deg; background-color: #ffcc00;"></div>
+                        <div class="wheel-slice" style="--rot: 120deg; background-color: #8cc63f;"></div>
+                        <div class="wheel-slice" style="--rot: 150deg; background-color: #009444;"></div>
+                        <div class="wheel-slice" style="--rot: 180deg; background-color: #00a896;"></div>
+                        <div class="wheel-slice" style="--rot: 210deg; background-color: #0054a6;"></div>
+                        <div class="wheel-slice" style="--rot: 240deg; background-color: #3f48cc;"></div>
+                        <div class="wheel-slice" style="--rot: 270deg; background-color: #662d91;"></div>
+                        <div class="wheel-slice" style="--rot: 300deg; background-color: #92278f;"></div>
+                        <div class="wheel-slice" style="--rot: 330deg; background-color: #ed145b;"></div>
+                        <div class="wheel-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนเนื้อหาหลักด้านล่าง -->
+    <main class="main-content">
+        <div class="content-container">
+            <div class="text-side scroll-reveal">
+                <h2>The easiest place to get colors from your photos</h2>
+                <p>ต้องการชุดสีที่เข้ากันกับรูปภาพประกอบของคุณอย่างลงตัวไหม?
+                    <br class="hide-on-mobile">ด้วยเครื่องมือ Color Palette Generator ของ Design Up!
+                    <br class="hide-on-mobile">คุณสามารถสร้างชุดสีได้ภายในไม่กี่วินาที เพียงอัปโหลดรูปภาพ แล้วระบบจะดึงเฉดสีจากภาพมาสร้างเป็นชุดสีให้คุณโดยอัตโนมัติ</p>
+                <div class="btn-group">
+                    <input type="file" id="imageUploadInput" accept="image/*" style="display: none;">
+                    <button type="button" class="btn btn-primary" id="uploadBtn">Upload an image</button>
+                    <button type="button" class="btn btn-secondary" id="demoBtn">Try demo image</button>
+                    <button type="button" class="btn btn-secondary" id="backBtn" style="display: none;">Back to demo</button>
+                </div>
+            </div>
+            <div class="image-side scroll-reveal delay-1">
+                <img id="featureImage" src="img0.jpg" alt="Sample Illustration" class="feature-img">
+                <div id="palettePreview" class="palette-preview"></div>
+            </div>
+        </div>
+
+        <!-- ส่วน Color Combinations Resource -->
+        <div class="color-combinations-section scroll-reveal" id="topic-combinations">
+            <p class="combinations-header-text">For endless color palette ideas, visit our color combinations resource</p>
+            <div class="palette-grid-container" id="paletteGridContainer"></div>
+        </div>
+
+        <!-- ส่วน Bite-sized Video Player Section -->
+        <div class="youtube-section scroll-reveal" id="topic-psychology-video">
+            <h3 class="youtube-section-title">Recommended Color Theory & Matching Videos</h3>
+            <div class="youtube-grid-container">
+                <!-- คลิปที่ 1 -->
+                <div class="youtube-card" data-video-id="OIout-Cxxi0" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img src="ColorScheme.avif" alt="Color Theory Basics" class="youtube-thumb">
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="youtube-duration">03:40</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="GiftLee.jpg" alt="Channel Avatar" class="youtube-avatar">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">Color Scheme | เลือกสียังไงให้เข้ากัน</h4>
+                            <p class="youtube-channel">Gift Lee</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- คลิปที่ 2 -->
+                <div class="youtube-card" data-video-id="GLiApwoaHwg" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img src="colors.avif" alt="Advanced Color Matching" class="youtube-thumb">
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="youtube-duration">10:37</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="Atompakon.jpg" alt="Channel Avatar" class="youtube-avatar">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">สี (Theory of colors)</h4>
+                            <p class="youtube-channel">Atompakon</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- คลิปที่ 3 -->
+                <div class="youtube-card" data-video-id="k0ar1_M1nLE" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img src="color.avif" alt="UI Color Systems" class="youtube-thumb">
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="youtube-duration">03:15</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="BKJD.jpg" alt="Channel Avatar" class="youtube-avatar">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">ทฤษฎีสี รู้เรื่องสี ใช้สีเป็น</h4>
+                            <p class="youtube-channel">พี่แบงก์ ใจดี BKJD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ส่วนกรอบสีดำเต็มจอ มีดาวระยิบระยับ + Lesson Topics -->
+    <section class="lesson-topics-section scroll-reveal">
+        <div class="stars-container" id="starsContainer3"></div>
+        <div class="topics-inner-container">
+            <h3 class="topics-section-title">Lesson Topics</h3>
+            <div class="topics-pill-container">
+                <a href="#topic-wheel" class="topic-pill">Color Wheel & Color Basics</a>
+                <a href="#topic-harmonies" class="topic-pill">Color Harmonies</a>
+                <a href="#topic-psychology" class="topic-pill">Color Psychology</a>
+                <a href="#topic-proportion" class="topic-pill">Color Proportion / 60-30-10 Rule</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนเนื้อหาด้านล่างสุด: วงล้อสีและความสัมพันธ์ของสี -->
+    <section class="color-basics-section scroll-reveal" id="topic-wheel">
+        <div class="basics-container">
+            <h2 class="section-main-title">วงล้อสีและความสัมพันธ์ของสี <br> (Color Wheel & Color Basics)</h2>
+            <p class="section-sub-desc">• ทำความเข้าใจแม่สี (Primary), สีรอง (Secondary), และสีขั้นที่สาม (Tertiary) <br class="hide-on-mobile">เพื่อเป็นรากฐานในการมองเห็นความเข้ากันของสี</p>
+            <div class="color-wheel-showcase">
+                <!-- วงล้อสีใหญ่ 3 ชั้น -->
+                <div class="interactive-wheel-card">
+                    <h3>THE <span class="bold-word">COLOR</span> WHEEL</h3>
+                    <svg class="exact-color-wheel-svg" viewBox="0 0 500 500">
+                        <defs>
+                            <path id="text-ro" d="M 110,125 A 185,185 0 0,1 240,66" />
+                            <path id="text-yo" d="M 260,66 A 185,185 0 0,1 390,125" />
+                            <path id="text-yg" d="M 418,170 A 185,185 0 0,1 418,330" />
+                            <path id="text-bg" d="M 390,375 A 185,185 0 0,1 260,434" />
+                            <path id="text-bv" d="M 240,434 A 185,185 0 0,1 110,375" />
+                            <path id="text-rv" d="M 82,330 A 185,185 0 0,1 82,170" />
+                            <path id="text-orange" d="M 185,152 A 115,115 0 0,1 315,152" />
+                            <path id="text-green" d="M 355,260 A 115,115 0 0,1 285,358" />
+                            <path id="text-violet" d="M 215,358 A 115,115 0 0,1 145,260" />
+                        </defs>
+                        <g class="wheel-layer">
+                            <path class="wheel-seg" d="M 250,250 L 250,30 A 220,220 0 0,0 59.5,140 Z" fill="#F44E3F" />
+                            <path class="wheel-seg" d="M 250,250 L 440.5,140 A 220,220 0 0,0 250,30 Z" fill="#FAA43A" />
+                            <path class="wheel-seg" d="M 250,250 L 440.5,360 A 220,220 0 0,0 440.5,140 Z" fill="#8CC63F" />
+                            <path class="wheel-seg" d="M 250,250 L 250,470 A 220,220 0 0,0 440.5,360 Z" fill="#009BC9" />
+                            <path class="wheel-seg" d="M 250,250 L 59.5,360 A 220,220 0 0,0 250,470 Z" fill="#461D7C" />
+                            <path class="wheel-seg" d="M 250,250 L 59.5,140 A 220,220 0 0,0 59.5,360 Z" fill="#8C2D52" />
+                            <g stroke="#ffffff" stroke-width="5">
+                                <line x1="250" y1="250" x2="250" y2="25" />
+                                <line x1="250" y1="250" x2="445" y2="137.5" />
+                                <line x1="250" y1="250" x2="445" y2="362.5" />
+                                <line x1="250" y1="250" x2="250" y2="475" />
+                                <line x1="250" y1="250" x2="55" y2="362.5" />
+                                <line x1="250" y1="250" x2="55" y2="137.5" />
+                            </g>
+                            <text class="w-svg-text"><textPath href="#text-ro" startOffset="50%" text-anchor="middle">Red-orange</textPath></text>
+                            <text class="w-svg-text"><textPath href="#text-yo" startOffset="50%" text-anchor="middle">Yellow-Orange</textPath></text>
+                            <text class="w-svg-text"><textPath href="#text-yg" startOffset="50%" text-anchor="middle">Yellow-Green</textPath></text>
+                            <text class="w-svg-text"><textPath href="#text-bg" startOffset="50%" text-anchor="middle">Blue Green</textPath></text>
+                            <text class="w-svg-text"><textPath href="#text-bv" startOffset="50%" text-anchor="middle">Blue-Violet</textPath></text>
+                            <text class="w-svg-text"><textPath href="#text-rv" startOffset="50%" text-anchor="middle">Red-Violet</textPath></text>
+                        </g>
+                        <circle cx="250" cy="250" r="150" fill="#ffffff" />
+                        <g class="wheel-layer">
+                            <path class="wheel-seg" d="M 250,250 L 375.5,177.5 A 145,145 0 0,0 124.5,177.5 Z" fill="#F26522" />
+                            <path class="wheel-seg" d="M 250,250 L 250,395 A 145,145 0 0,0 375.5,177.5 Z" fill="#008000" />
+                            <path class="wheel-seg" d="M 250,250 L 124.5,177.5 A 145,145 0 0,0 250,395 Z" fill="#522473" />
+                            <g stroke="#ffffff" stroke-width="5">
+                                <line x1="250" y1="250" x2="122" y2="176" />
+                                <line x1="250" y1="250" x2="378" y2="176" />
+                                <line x1="250" y1="250" x2="250" y2="398" />
+                            </g>
+                            <text class="w-svg-text"><textPath href="#text-orange" startOffset="50%" text-anchor="middle">Orange</textPath></text>
+                            <text class="w-svg-text"><textPath href="#text-green" startOffset="50%" text-anchor="middle">Green</textPath></text>
+                            <text class="w-svg-text"><textPath href="#text-violet" startOffset="50%" text-anchor="middle">Violet</textPath></text>
+                        </g>
+                        <circle cx="250" cy="250" r="80" fill="#ffffff" />
+                        <g class="wheel-layer">
+                            <path class="wheel-seg" d="M 250,250 L 315,212.5 A 75,75 0 0,0 185,212.5 Z" fill="#B22222" />
+                            <path class="wheel-seg" d="M 250,250 L 250,325 A 75,75 0 0,0 315,212.5 Z" fill="#FFF200" />
+                            <path class="wheel-seg" d="M 250,250 L 185,212.5 A 75,75 0 0,0 250,325 Z" fill="#0000FF" />
+                            <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+                                <line x1="250" y1="250" x2="183" y2="211.5" />
+                                <line x1="250" y1="250" x2="317" y2="211.5" />
+                                <line x1="250" y1="250" x2="250" y2="328" />
+                            </g>
+                            <text x="250" y="204" text-anchor="middle" class="w-svg-text-sm" fill="#ffffff">Red</text>
+                            <text x="284" y="268" text-anchor="middle" class="w-svg-text-sm" fill="#d4b100" transform="rotate(-60 284 268)">Yellow</text>
+                            <text x="216" y="268" text-anchor="middle" class="w-svg-text-sm" fill="#ffffff" transform="rotate(60 216 268)">Blue</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- 3 วงล้อย่อยเรียงแถวลงมาด้านล่าง -->
+                <div class="mini-wheels-vertical-list">
+                    <div class="mini-wheel-row-item">
+                        <svg class="mini-wheel-svg" viewBox="0 0 160 160">
+                            <path d="M 80,80 L 145,42.5 A 75,75 0 0,0 15,42.5 Z" fill="#B22222" />
+                            <path d="M 80,80 L 80,155 A 75,75 0 0,0 145,42.5 Z" fill="#FFF200" />
+                            <path d="M 80,80 L 15,42.5 A 75,75 0 0,0 80,155 Z" fill="#0000FF" />
+                            <g stroke="#ffffff" stroke-width="4">
+                                <line x1="80" y1="80" x2="148" y2="41" />
+                                <line x1="80" y1="80" x2="80" y2="158" />
+                                <line x1="80" y1="80" x2="12" y2="41" />
+                            </g>
+                        </svg>
+                        <div class="mini-wheel-text">
+                            <h3>1. แม่สี (Primary Colors)</h3>
+                            <p>สีพื้นฐานที่ไม่สามารถเกิดจากการผสมของสีอื่นได้ ประกอบด้วย แดง (Red), เหลือง (Yellow), และน้ำเงิน (Blue) ซึ่งเป็นต้นกำเนิดในการนำไปผสมเป็นสีอื่นๆ</p>
+                        </div>
+                    </div>
+                    <div class="mini-wheel-row-item">
+                        <svg class="mini-wheel-svg" viewBox="0 0 160 160">
+                            <path d="M 80,80 L 145,42.5 A 75,75 0 0,0 15,42.5 Z" fill="#F26522" />
+                            <path d="M 80,80 L 80,155 A 75,75 0 0,0 145,42.5 Z" fill="#39B54A" />
+                            <path d="M 80,80 L 15,42.5 A 75,75 0 0,0 80,155 Z" fill="#662D91" />
+                            <g stroke="#ffffff" stroke-width="4">
+                                <line x1="80" y1="80" x2="148" y2="41" />
+                                <line x1="80" y1="80" x2="80" y2="158" />
+                                <line x1="80" y1="80" x2="12" y2="41" />
+                            </g>
+                            <circle cx="80" cy="80" r="42" fill="#ffffff" />
+                        </svg>
+                        <div class="mini-wheel-text">
+                            <h3>2. สีรอง (Secondary Colors)</h3>
+                            <p>สีที่เกิดจากการนำแม่สีทั้ง 2 สีมาผสมกันในสัดส่วนที่เท่ากัน ได้แก่ ส้ม (Orange), เขียว (Green), และ ม่วง (Violet)</p>
+                        </div>
+                    </div>
+                    <div class="mini-wheel-row-item">
+                        <svg class="mini-wheel-svg" viewBox="0 0 160 160">
+                            <path d="M 80,80 L 80,5 A 75,75 0 0,0 15,42.5 Z" fill="#F44E3F" />
+                            <path d="M 80,80 L 145,42.5 A 75,75 0 0,0 80,5 Z" fill="#FAA43A" />
+                            <path d="M 80,80 L 145,117.5 A 75,75 0 0,0 145,42.5 Z" fill="#8CC63F" />
+                            <path d="M 80,80 L 80,155 A 75,75 0 0,0 145,117.5 Z" fill="#009BC9" />
+                            <path d="M 80,80 L 15,117.5 A 75,75 0 0,0 80,155 Z" fill="#461D7C" />
+                            <path d="M 80,80 L 15,42.5 A 75,75 0 0,0 15,117.5 Z" fill="#8C2D52" />
+                            <g stroke="#ffffff" stroke-width="4">
+                                <line x1="80" y1="80" x2="80" y2="2" />
+                                <line x1="80" y1="80" x2="148" y2="41" />
+                                <line x1="80" y1="80" x2="148" y2="119" />
+                                <line x1="80" y1="80" x2="80" y2="158" />
+                                <line x1="80" y1="80" x2="12" y2="119" />
+                                <line x1="80" y1="80" x2="12" y2="41" />
+                            </g>
+                            <circle cx="80" cy="80" r="42" fill="#ffffff" />
+                        </svg>
+                        <div class="mini-wheel-text">
+                            <h3>3. สีขั้นที่สาม (Tertiary Colors)</h3>
+                            <p>สีที่เกิดจากการผสมระหว่างแม่สีกับสีรองที่อยู่ติดกันบนวงล้อ ทำให้ได้เฉดสีที่ละเอียดยิ่งขึ้น 6 สี <br class="hide-on-mobile"> เช่น ส้มแดง (Red-orange), ส้มเหลือง (Yellow-orange), เขียวเหลือง (Yellow-green) เป็นต้น</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วนโทนสีอุ่นและสีเย็น -->
+                <div class="warm-cool-section-wrapper" id="topic-warm-cool">
+                    <div class="warm-cool-header">
+                        <h2 class="section-main-title">โทนสีอุ่น (Warm Tones) และ โทนสีเย็น (Cool Tones)</h2>
+                        <p class="section-sub-desc">
+                            • การแบ่งกลุ่มสีบนวงล้อออกเป็นสองฝั่งหลัก เพื่อสื่ออารมณ์และบรรยากาศที่แตกต่างกันอย่างชัดเจนในการออกแบบ
+                        </p>
+                    </div>
+                    <div class="interactive-wheel-card warm-cool-card">
+                        <svg class="exact-color-wheel-svg warm-cool-svg" viewBox="0 0 700 500">
+                            <g transform="translate(100, 0)">
+                                <g class="wheel-layer">
+                                    <path class="wheel-seg" d="M 250,250 L 250,30 A 220,220 0 0,0 140,59.5 Z" fill="#808000" />
+                                    <path class="wheel-seg" d="M 250,250 L 140,59.5 A 220,220 0 0,0 59.5,140 Z" fill="#558000" />
+                                    <path class="wheel-seg" d="M 250,250 L 59.5,140 A 220,220 0 0,0 30,250 Z" fill="#006622" />
+                                    <path class="wheel-seg" d="M 250,250 L 30,250 A 220,220 0 0,0 59.5,360 Z" fill="#004d4d" />
+                                    <path class="wheel-seg" d="M 250,250 L 59.5,360 A 220,220 0 0,0 140,440.5 Z" fill="#003366" />
+                                    <path class="wheel-seg" d="M 250,250 L 140,440.5 A 220,220 0 0,0 250,470 Z" fill="#000066" />
+                                    <path class="wheel-seg" d="M 250,250 L 250,470 A 220,220 0 0,0 360,440.5 Z" fill="#2b0057" />
+                                    <path class="wheel-seg" d="M 250,250 L 360,440.5 A 220,220 0 0,0 440.5,360 Z" fill="#660033" />
+                                    <path class="wheel-seg" d="M 250,250 L 440.5,360 A 220,220 0 0,0 470,250 Z" fill="#990000" />
+                                    <path class="wheel-seg" d="M 250,250 L 470,250 A 220,220 0 0,0 440.5,140 Z" fill="#cc3300" />
+                                    <path class="wheel-seg" d="M 250,250 L 440.5,140 A 220,220 0 0,0 360,59.5 Z" fill="#ff6600" />
+                                    <path class="wheel-seg" d="M 250,250 L 360,59.5 A 220,220 0 0,0 250,30 Z" fill="#ffcc00" />
+                                </g>
+                                <circle cx="250" cy="250" r="150" fill="none" stroke="#ffffff" stroke-width="5" />
+                                <g class="wheel-layer">
+                                    <path class="wheel-seg" d="M 250,250 L 327.5,122.5 A 150,150 0 0,0 172.5,122.5 Z" fill="#b3b300" />
+                                    <path class="wheel-seg" d="M 250,250 L 172.5,122.5 A 150,150 0 0,0 100,250 Z" fill="#26734d" />
+                                    <path class="wheel-seg" d="M 250,250 L 100,250 A 150,150 0 0,0 172.5,377.5 Z" fill="#00334d" />
+                                    <path class="wheel-seg" d="M 250,250 L 172.5,377.5 A 150,150 0 0,0 250,400 Z" fill="#330066" />
+                                    <path class="wheel-seg" d="M 250,250 L 250,400 A 150,150 0 0,0 327.5,377.5 Z" fill="#660033" />
+                                    <path class="wheel-seg" d="M 250,250 L 327.5,377.5 A 150,150 0 0,0 400,250 Z" fill="#991a00" />
+                                    <path class="wheel-seg" d="M 250,250 L 400,250 A 150,150 0 0,0 327.5,122.5 Z" fill="#e65c00" />
+                                </g>
+                                <circle cx="250" cy="250" r="80" fill="none" stroke="#ffffff" stroke-width="5" />
+                                <g class="wheel-layer">
+                                    <path class="wheel-seg" d="M 250,250 L 285,180 A 80,80 0 0,0 215,180 Z" fill="#e6e600" />
+                                    <path class="wheel-seg" d="M 250,250 L 215,180 A 80,80 0 0,0 170,250 Z" fill="#009944" />
+                                    <path class="wheel-seg" d="M 250,250 L 170,250 A 80,80 0 0,0 215,320 Z" fill="#003399" />
+                                    <path class="wheel-seg" d="M 250,250 L 215,320 A 80,80 0 0,0 250,330 Z" fill="#4d0080" />
+                                    <path class="wheel-seg" d="M 250,250 L 250,330 A 80,80 0 0,0 285,320 Z" fill="#80004d" />
+                                    <path class="wheel-seg" d="M 250,250 L 285,320 A 80,80 0 0,0 330,250 Z" fill="#b3002d" />
+                                    <path class="wheel-seg" d="M 250,250 L 330,250 A 80,80 0 0,0 285,180 Z" fill="#ff3300" />
+                                </g>
+                                <circle cx="250" cy="250" r="30" fill="#ffffff" />
+                                <line x1="250" y1="15" x2="250" y2="485" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+                            </g>
+                            <text x="15" y="258" class="wc-label" fill="#0066cc">Cool</text>
+                            <text x="595" y="258" class="wc-label" fill="#2b1810">Warm</text>
+                        </svg>
+                    </div>
+                    <div class="tone-strips-container">
+                        <div class="tone-group">
+                            <h3>🔥 โทนสีอุ่น (Warm Tones)</h3>
+                            <p>
+                                กลุ่มสีที่ให้ความรู้สึกอบอุ่น สดใส มีชีวิตชีวา และกระตุ้นความรู้สึก เช่น สีแดง, สีส้ม, และสีเหลือง เหมาะสำหรับงานที่ต้องการดึงดูดสายตา ความตื่นเต้น หรือบรรยากาศที่เป็นกันเอง
+                            </p>
+                            <div class="color-strip-bar">
+                                <div style="flex: 1; background-color: #ffcc00;" title="Yellow"></div>
+                                <div style="flex: 1; background-color: #e6b800;" title="Yellow-Orange"></div>
+                                <div style="flex: 1; background-color: #ff9900;" title="Orange"></div>
+                                <div style="flex: 1; background-color: #e65c00;" title="Red-Orange"></div>
+                                <div style="flex: 1; background-color: #cc3300;" title="Red"></div>
+                                <div style="flex: 1; background-color: #990000;" title="Dark Red"></div>
+                                <div style="flex: 1; background-color: #800020;" title="Burgundy"></div>
+                                <div style="flex: 1; background-color: #660033;" title="Red-Violet"></div>
+                            </div>
+                        </div>
+                        <div class="tone-group">
+                            <h3>❄️ โทนสีเย็น (Cool Tones)</h3>
+                            <p>
+                                กลุ่มสีที่ให้ความรู้สึกสงบ ผ่อนคลาย สุขุม เยือกเย็น และสบายตา เช่น สีน้ำเงิน, สีเขียว, และสีม่วง เหมาะสำหรับงานที่ต้องการสื่อถึงความน่าเชื่อถือ ความสะอาด หรือความเงียบสงบ
+                            </p>
+                            <div class="color-strip-bar">
+                                <div style="flex: 1; background-color: #808000;" title="Olive Green"></div>
+                                <div style="flex: 1; background-color: #558000;" title="Yellow-Green"></div>
+                                <div style="flex: 1; background-color: #26734d;" title="Green"></div>
+                                <div style="flex: 1; background-color: #004d4d;" title="Blue-Green"></div>
+                                <div style="flex: 1; background-color: #003366;" title="Blue"></div>
+                                <div style="flex: 1; background-color: #000066;" title="Dark Blue"></div>
+                                <div style="flex: 1; background-color: #2b0057;" title="Blue-Violet"></div>
+                                <div style="flex: 1; background-color: #4d0080;" title="Violet"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- หัวข้อหลัก: สูตรการจับคู่สีสากล (Color Harmonies) -->
+    <section class="main-content harmonies-main-section">
+        <div class="content-container" style="display: block;">
+            <div class="color-harmonies-section-wrapper" id="topic-harmonies">
+                <h2 class="section-main-title">สูตรการจับคู่สีสากล <br> (Color Harmonies)</h2>
+                <p class="section-sub-desc">• เรียนรู้รูปแบบการดึงคู่สีที่มีทฤษฎีรองรับ</p>
+            </div>
+            <div class="harmonies-buttons-wrapper">
+                <!-- 1. Monochromatic -->
+                <div class="harmony-item-container">
+                    <button type="button" id="monoToggleBtn" class="accordion-btn">
+                        <h3>Monochromatic</h3>
+                        <span id="monoArrow" class="accordion-arrow">▼</span>
+                    </button>
+                    <div id="monoContent" class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="harmony-desc">
+                                <strong>การใช้สีเดียวไล่ระดับเข้ม-อ่อน</strong>
+                                <br><strong>จุดเด่น:</strong> ให้ความรู้สึกนุ่มนวล กลมกลืน สบายตา และดูเป็นระเบียบเรียบร้อย
+                                <br><strong>การใช้งาน:</strong> เหมาะกับงานที่ต้องการความมินิมอล เรียบหรู คุมโทนง่าย และช่วยให้องค์ประกอบสำคัญดูโดดเด่นขึ้นมาโดยที่สีไม่รบกวนสายตา
+                            </p>
+                            <div class="monochrome-palettes-container">
+                                <div class="mono-strip">
+                                    <div style="flex: 1; background-color: #bce3ec;"></div>
+                                    <div style="flex: 1; background-color: #72bcca;"></div>
+                                    <div style="flex: 1; background-color: #459dae;"></div>
+                                    <div style="flex: 1; background-color: #327785;"></div>
+                                    <div style="flex: 1; background-color: #21515b;"></div>
+                                </div>
+                                <div class="mono-strip">
+                                    <div style="flex: 1; background-color: #5a2050;"></div>
+                                    <div style="flex: 1; background-color: #8c327a;"></div>
+                                    <div style="flex: 1; background-color: #a74895;"></div>
+                                    <div style="flex: 1; background-color: #bc65ab;"></div>
+                                    <div style="flex: 1; background-color: #d18ec2;"></div>
+                                </div>
+                                <div class="mono-strip">
+                                    <div style="flex: 1; background-color: #e67339;"></div>
+                                    <div style="flex: 1; background-color: #b5512b;"></div>
+                                    <div style="flex: 1; background-color: #73331b;"></div>
+                                    <div style="flex: 1; background-color: #4d200f;"></div>
+                                    <div style="flex: 1; background-color: #2e1208;"></div>
+                                </div>
+                                <div class="mono-strip">
+                                    <div style="flex: 1; background-color: #dcdff2;"></div>
+                                    <div style="flex: 1; background-color: #7b8ab8;"></div>
+                                    <div style="flex: 1; background-color: #485891;"></div>
+                                    <div style="flex: 1; background-color: #27346b;"></div>
+                                    <div style="flex: 1; background-color: #101636;"></div>
+                                </div>
+                                <div class="mono-strip">
+                                    <div style="flex: 1; background-color: #e2f0d9;"></div>
+                                    <div style="flex: 1; background-color: #b8d998;"></div>
+                                    <div style="flex: 1; background-color: #92be63;"></div>
+                                    <div style="flex: 1; background-color: #6da23d;"></div>
+                                    <div style="flex: 1; background-color: #4c7c22;"></div>
+                                </div>
+                                <div class="mono-strip">
+                                    <div style="flex: 1; background-color: #f7f3e4;"></div>
+                                    <div style="flex: 1; background-color: #edd99d;"></div>
+                                    <div style="flex: 1; background-color: #d4b54e;"></div>
+                                    <div style="flex: 1; background-color: #a89032;"></div>
+                                    <div style="flex: 1; background-color: #4a3d12;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Analogous -->
+                <div class="harmony-item-container">
+                    <button type="button" id="analogousToggleBtn" class="accordion-btn">
+                        <h3>Analogous</h3>
+                        <span id="analogousArrow" class="accordion-arrow">▼</span>
+                    </button>
+                    <div id="analogousContent" class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="harmony-desc">
+                                <strong>การใช้สีที่อยู่ติดกันบนวงล้อสี</strong>
+                                <br><strong>จุดเด่น:</strong> ให้ความรู้สึกกลมกลืน เป็นธรรมชาติ สบายตา และมีความต่อเนื่องลื่นไหล
+                                <br><strong>การใช้งาน:</strong> เหมาะกับงานที่ต้องการบรรยากาศอบอุ่น ผ่อนคลาย หรือภาพแนวธรรมชาติ เช่น ภาพวิวทิวทัศน์และงานกราฟิกที่ต้องการคุมโทนให้ละมุนตา
+                            </p>
+                            <div class="analogous-wheels-grid">
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.15"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#009444" opacity="0.15"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#00a896" opacity="0.15"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#0054a6" opacity="0.15"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#3f48cc" opacity="0.15"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#662d91" opacity="0.15"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#92278f" opacity="0.15"/>
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b" opacity="0.15"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012" opacity="0.15"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800" opacity="0.15"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e" opacity="0.15"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00" opacity="0.15"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.15"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#8cc63f"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#009444"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#00a896"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#0054a6" opacity="0.15"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#3f48cc" opacity="0.15"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#662d91" opacity="0.15"/>
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b" opacity="0.15"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012" opacity="0.15"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800" opacity="0.15"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e" opacity="0.15"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00" opacity="0.15"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.15"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#009444" opacity="0.15"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#00a896" opacity="0.15"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#0054a6"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#3f48cc"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#662d91"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#92278f" opacity="0.15"/>
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b" opacity="0.15"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b"/>
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00" opacity="0.15"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.15"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#009444" opacity="0.15"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#00a896" opacity="0.15"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#0054a6" opacity="0.15"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#3f48cc" opacity="0.15"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#662d91" opacity="0.15"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#92278f" opacity="0.15"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Complementary -->
+                <div class="harmony-item-container">
+                    <button type="button" id="complementaryToggleBtn" class="accordion-btn">
+                        <h3>Complementary</h3>
+                        <span id="complementaryArrow" class="accordion-arrow">▼</span>
+                    </button>
+                    <div id="complementaryContent" class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="harmony-desc">
+                                <strong>การใช้สีตรงข้ามกัน</strong>
+                                <br><strong>จุดเด่น:</strong> ช่วยให้ชิ้นงานดูโดดเด่น สะดุดตา และตัดกันอย่างชัดเจน
+                                <br><strong>การใช้งาน:</strong> เหมาะสำหรับงานที่ต้องการดึงดูดสายตาอย่างรวดเร็ว เช่น ป้ายโฆษณา ปุ่มกด (CTA) หรือจุดสำคัญที่ต้องการเน้นย้ำให้ผู้ใช้งานเห็นทันที
+                            </p>
+                            <div class="analogous-wheels-grid">
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e" opacity="0.85"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#009444" opacity="0.85"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#00a896" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#0054a6" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#3f48cc" opacity="0.85"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#662d91" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#92278f" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b" opacity="0.85"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <line x1="80" y1="80" x2="80" y2="15" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="30" y2="115" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="130" y2="115" stroke="#111" stroke-width="1.5"/>
+                                        <circle cx="80" cy="15" r="3.5" fill="#111"/>
+                                        <circle cx="30" cy="115" r="3.5" fill="#111"/>
+                                        <circle cx="130" cy="115" r="3.5" fill="#111"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e" opacity="0.85"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#009444" opacity="0.85"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#00a896" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#0054a6" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#3f48cc" opacity="0.85"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#662d91" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#92278f" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b" opacity="0.85"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <line x1="80" y1="80" x2="30" y2="45" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="130" y2="45" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="80" y2="135" stroke="#111" stroke-width="1.5"/>
+                                        <circle cx="30" cy="45" r="3.5" fill="#111"/>
+                                        <circle cx="130" cy="45" r="3.5" fill="#111"/>
+                                        <circle cx="80" cy="135" r="3.5" fill="#111"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e" opacity="0.85"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#009444" opacity="0.85"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#00a896" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#0054a6" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#3f48cc" opacity="0.85"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#662d91" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#92278f" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b" opacity="0.85"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <line x1="80" y1="80" x2="35" y2="55" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="135" y2="105" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="50" y2="135" stroke="#111" stroke-width="1.5"/>
+                                        <circle cx="35" cy="55" r="3.5" fill="#111"/>
+                                        <circle cx="135" cy="105" r="3.5" fill="#111"/>
+                                        <circle cx="50" cy="135" r="3.5" fill="#111"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="harmony-wheel-card">
+                                    <svg viewBox="0 0 160 160">
+                                        <path d="M 80 80 L 80 15 A 65 65 0 0 1 112.5 23.7 Z" fill="#e60012" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 23.7 A 65 65 0 0 1 138.5 47.5 Z" fill="#f35800" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 47.5 A 65 65 0 0 1 146.3 80 Z" fill="#f7931e" opacity="0.85"/>
+                                        <path d="M 80 80 L 146.3 80 A 65 65 0 0 1 138.5 112.5 Z" fill="#ffcc00" opacity="0.85"/>
+                                        <path d="M 80 80 L 138.5 112.5 A 65 65 0 0 1 112.5 136.3 Z" fill="#8cc63f" opacity="0.85"/>
+                                        <path d="M 80 80 L 112.5 136.3 A 65 65 0 0 1 80 145 Z" fill="#009444" opacity="0.85"/>
+                                        <path d="M 80 80 L 80 145 A 65 65 0 0 1 47.5 136.3 Z" fill="#00a896" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 136.3 A 65 65 0 0 1 21.5 112.5 Z" fill="#0054a6" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 112.5 A 65 65 0 0 1 13.7 80 Z" fill="#3f48cc" opacity="0.85"/>
+                                        <path d="M 80 80 L 13.7 80 A 65 65 0 0 1 21.5 47.5 Z" fill="#662d91" opacity="0.85"/>
+                                        <path d="M 80 80 L 21.5 47.5 A 65 65 0 0 1 47.5 23.7 Z" fill="#92278f" opacity="0.85"/>
+                                        <path d="M 80 80 L 47.5 23.7 A 65 65 0 0 1 80 15 Z" fill="#ed145b" opacity="0.85"/>
+                                        <circle cx="80" cy="80" r="42" fill="#ffffff"/>
+                                        <line x1="80" y1="80" x2="25" y2="105" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="120" y2="35" stroke="#111" stroke-width="1.5"/>
+                                        <line x1="80" y1="80" x2="115" y2="135" stroke="#111" stroke-width="1.5"/>
+                                        <circle cx="25" cy="105" r="3.5" fill="#111"/>
+                                        <circle cx="120" cy="35" r="3.5" fill="#111"/>
+                                        <circle cx="115" cy="135" r="3.5" fill="#111"/>
+                                        <circle cx="80" cy="80" r="65" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                        <circle cx="80" cy="80" r="42" fill="none" stroke="#e0e0e0" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- หัวข้อใหม่: จิตวิทยาของสีและอารมณ์ (Color Psychology) -->
+            <div class="color-psychology-section-wrapper" id="topic-psychology">
+                <h2 class="section-main-title">จิตวิทยาของสีและอารมณ์ <br> (Color Psychology)</h2>
+                <p class="section-sub-desc psychology-intro-desc">
+                    • ศึกษาว่าสีแต่ละโทนส่งผลต่อความรู้สึกและจิตวิทยาของผู้ใช้งานอย่างไร เช่น โทนสีพาสเทลหรือเอิร์ธโทนให้ความรู้สึกสงบ ผ่อนคลาย เป็นธรรมชาติ หรือโทนสีสดใสที่ช่วยกระตุ้นความตื่นตัว เพื่อให้เลือกใช้สีได้ตรงกับโจทย์และกลุ่มเป้าหมาย
+                </p>
+                <div class="psychology-grid">
+                    <div class="psychology-card" style="border-top-color: #8cc63f;">
+                        <h3>โทนสีพาสเทล (Pastel)</h3>
+                        <p>สีผสมขาวให้มีความนุ่มนวล ละมุนตา ให้ความรู้สึกอ่อนโยน สบายใจ น่ารัก และผ่อนคลาย</p>
+                        <div class="psychology-strip">
+                            <div style="flex: 1; background-color: #EC7480;" title="Pastel Red/Pink"></div>
+                            <div style="flex: 1; background-color: #FFB069;" title="Pastel Orange"></div>
+                            <div style="flex: 1; background-color: #FFF296;" title="Pastel Yellow"></div>
+                            <div style="flex: 1; background-color: #9EF0DE;" title="Pastel Mint"></div>
+                            <div style="flex: 1; background-color: #85D2FF;" title="Pastel Blue"></div>
+                            <div style="flex: 1; background-color: #9884E8;" title="Pastel Purple"></div>
+                        </div>
+                    </div>
+                    <div class="psychology-card" style="border-top-color: #ffcc00;">
+                        <h3>เอิร์ธโทน (Earth Tone)</h3>
+                        <p>โทนสีธรรมชาติ เช่น สีน้ำตาล ครีม เขียวตุ่น หรือส้มอิฐ ให้ความรู้สึกอบอุ่น สงบ มั่นคง และเป็นธรรมชาติ</p>
+                        <div class="psychology-strip">
+                            <div style="flex: 1; background-color: #B96548;" title="Clay (#B96548)"></div>
+                            <div style="flex: 1; background-color: #7C7A4D;" title="Moss (#7C7A4D)"></div>
+                            <div style="flex: 1; background-color: #76513B;" title="Brown (#76513B)"></div>
+                            <div style="flex: 1; background-color: #E8DDC4;" title="Oat Cream (#E8DDC4)"></div>
+                            <div style="flex: 1; background-color: #A89983;" title="Taupe (#A89983)"></div>
+                            <div style="flex: 1; background-color: #C28B32;" title="Ochre (#C28B32)"></div>
+                        </div>
+                    </div>
+                    <div class="psychology-card" style="border-top-color: #0054a6;">
+                        <h3>โทนสีสดใส (Vibrant/Bright)</h3>
+                        <p>สีที่มีความอิ่มตัวสูงและจัดจ้าน ให้ความรู้สึกตื่นเต้น สนุกสนาน มีชีวิตชีวา และดึงดูดสายตาได้ทันที</p>
+                        <div class="psychology-strip">
+                            <div style="flex: 1; background-color: #f40220;" title="Bauhaus Crimson (#f40220)"></div>
+                            <div style="flex: 1; background-color: #ff7b30;" title="Modern Tangerine (#ff7b30)"></div>
+                            <div style="flex: 1; background-color: #0019ff;" title="Abstract Blueprint (#0019ff)"></div>
+                            <div style="flex: 1; background-color: #ff5aa9;" title="Hexagonal Flamingo (#ff5aa9)"></div>
+                            <div style="flex: 1; background-color: #09a953;" title="Minimalist Herbs (#09a953)"></div>
+                            <div style="flex: 1; background-color: #ecb617;" title="Geometry Saffron (#ecb617)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- หัวข้อใหม่: สัดส่วนและการให้น้ำหนักสี (Color Proportion / 60-30-10 Rule) -->
+            <div class="color-proportion-section-wrapper" id="topic-proportion">
+                <h2 class="section-main-title">สัดส่วนและการให้น้ำหนักสี <br> (Color Proportion / 60-30-10 Rule)</h2>
+                <p class="section-sub-desc proportion-intro-desc">
+                    • เทคนิคการบริหารจัดการปริมาณการใช้สีใน 1 ชิ้นงานหรือหน้าเว็บไซต์ เพื่อป้องกันไม่ให้งานดูลายตาหรือรกจนเกินไป โดยแบ่งสัดส่วนออกเป็น:
+                    <br><strong>- 60% สีหลัก (Dominant):</strong> สีพื้นหลังหรือสีหลักของชิ้นงาน ควบคุมบรรยากาศภาพรวมทั้งหมด ให้ความรู้สึกสบายตาและไม่แย่งซีนองค์ประกอบอื่น
+                    <br><strong>- 30% สีรอง (Secondary):</strong> สีรองหรือสีโครงสร้าง ช่วยสนับสนุนสีหลัก สร้างมิติ แบ่งสัดส่วนเนื้อหา และรองรับโครงสร้างงานให้อ่านง่าย
+                    <br><strong>- 10% สีไฮไลต์ (Accent):</strong> สีเน้นสำหรับจุดสำคัญ ปุ่มกด (CTA) หรือข้อความดึงดูดสายตา เพื่อให้ผู้ใช้งานมองเห็นเป้าหมายได้ทันที
+                </p>
+                <div class="proportion-bar">
+                    <div class="prop-60" title="60% Dominant">60%</div>
+                    <div class="prop-30" title="30% Secondary">30%</div>
+                    <div class="prop-10" title="10% Accent">10%</div>
+                </div>
+                <h3 class="proportion-examples-title">ตัวอย่างงานดีไซน์ที่ใช้กฎ 60-30-10</h3>
+                <div class="proportion-examples-grid">
+                    <div class="proportion-example-card">
+                        <img src="Rule1.jpg" alt="60-30-10 Rule Infographic">
+                    </div>
+                    <div class="proportion-example-card">
+                        <img src="Rule2.jpg" alt="Stairs Art Poster">
+                    </div>
+                    <div class="proportion-example-card">
+                        <img src="Rule3.jpg" alt="Geometric Modern Poster">
+                    </div>
+                    <div class="proportion-example-card">
+                        <img src="Rule4.jpg" alt="Doors Illustration">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal สำหรับแสดงภาพตัวอย่างเดโมแบบกดเปลี่ยนซ้าย-ขวา (Demo Modal) -->
+    <div id="demoModal" class="demo-modal-overlay" style="display: none;">
+        <div class="demo-modal-container">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn">×</button>
+            <button type="button" class="modal-arrow modal-prev" id="modalPrevBtn">❮</button>
+            <div class="modal-content-box">
+                <img id="modalFeatureImage" src="" alt="Demo Preview" class="modal-feature-img">
+                <div id="modalPalettePreview" class="palette-preview"></div>
+            </div>
+            <button type="button" class="modal-arrow modal-next" id="modalNextBtn">❯</button>
+        </div>
+    </div>
+
+    <!-- Modal Popup เล่นวิดีโอในเครื่องแบบ Bite-sized Video Player พร้อม Key Takeaways -->
+    <div id="videoPlayerModal" class="video-modal-overlay" style="display: none;">
+        <div class="video-modal-container layout-landscape" id="videoModalContainer">
+            <button type="button" class="video-modal-close" id="closeVideoModalBtn">×</button>
+            <div class="video-player-side">
+                <div class="video-frame-wrapper" id="videoFrameWrapper">
+                    <video id="localVideoPlayer" controls playsinline preload="metadata">
+                        เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+                    </video>
+                </div>
+            </div>
+            <div class="video-sidebar-side">
+                <h3 id="modalVideoTitle" class="modal-v-title">ชื่อวิดีโอ</h3>
+                <p id="modalVideoChannel" class="modal-v-channel">ชื่อช่อง</p>
+                <div>
+                    <a id="youtubeExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="youtube-external-btn">
+                        ▶ เปิดดูบน YouTube ↗
+                    </a>
+                </div>
+                <hr class="modal-divider">
+                <div class="timestamps-section">
+                    <h4><span class="icon">⏱️</span> ช่วงเวลาสำคัญ (Interactive Timestamps)</h4>
+                    <ul id="timestampList" class="timestamp-list"></ul>
+                </div>
+                <div class="takeaways-section">
+                    <h4><span class="icon">💡</span> ข้อสรุปสำคัญ (Key Takeaways)</h4>
+                    <ul id="takeawayList" class="takeaway-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มกลับไปดูความคืบหน้าใน My Learny -->
+    <div class="mylearny-cta-wrapper">
+        <a href="MyLearny.html" class="back-to-mylearny-btn">ดูความคืบหน้าใน My Learny →</a>
+    </div>
+
+    <!-- ส่วน Footer ด้านล่างสุด -->
+    <footer class="footer-section">
+        <div class="stars-container" id="starsContainerFooter"></div>
+        <div class="footer-inner-container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">Start a Conversation</h3>
+                    <a href="mailto:hello@designup.com" class="footer-email-link">
+                        <span class="footer-plus-icon">+</span>
+                        Email Me
+                    </a>
+                </div>
+                <div class="footer-col-links">
+                    <a href="DesignUp.html">HOME</a>
+                    <a href="ColorMatching.html">LESSON</a>
+                    <a href="mylearny.html">MY LEARNY</a>
+                    <a href="bookmark.html">BOOKMARK</a>
+                    <a href="profile.html">PROFILE</a>
+                </div>
+                <div class="footer-col-contact">
+                    <p>123-456-7890</p>
+                    <p>hello@designup.com</p>
+                    <p>Bangkok, Thailand 10110</p>
+                </div>
+                <div class="footer-col-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Accessibility Statement</a>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-brand-display">
+                <h2>DESIGN <span>up!</span></h2>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 by Design Up! . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="ColorMatching3.js"></script>
+</body>
+</html>

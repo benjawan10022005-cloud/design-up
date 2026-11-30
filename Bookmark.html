@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark</title>
+    <link rel="stylesheet" href="Bookmark2.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- แถบเมนูด้านบนสุด (Header / Navbar) -->
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+        <nav class="nav-links" aria-label="เมนูหลัก">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="MyLearny.html#in-progress">• บทเรียนที่เรียนอยู่</a>
+                    <a href="MyLearny.html#completed">• บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item active unclickable">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="Bookmark.html#saved">• รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">• ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">• แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">• ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- เนื้อหาหลักของหน้า BookMarks -->
+    <main id="saved" class="bookmark-page">
+        <section class="bookmark-hero">
+            <div class="bookmark-hero-text">
+                <h1>BookMarks</h1>
+                <p>บทเรียนและเครื่องมือที่คุณบันทึกไว้</p>
+            </div>
+            <div class="bookmark-decor" aria-hidden="true"></div>
+        </section>
+
+        <section class="bookmark-toolbar">
+            <div class="filter-pills" id="categoryFilters" role="group" aria-label="กรองหมวดหมู่">
+                <button type="button" class="filter-pill active" data-category="All">All</button>
+                <button type="button" class="filter-pill" data-category="Color">Color</button>
+                <button type="button" class="filter-pill" data-category="Design">Design</button>
+                <button type="button" class="filter-pill" data-category="Tools">Tools</button>
+            </div>
+            <div class="sort-control">
+                <label for="sortSelect" class="sr-only">เรียงลำดับ</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="recent">Recently Saved</option>
+                    <option value="oldest">Oldest Saved</option>
+                    <option value="title">Title (A–Z)</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="bookmark-grid" id="bookmarkGrid" aria-live="polite"></section>
+
+        <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-title">ยังไม่มีบทเรียนที่บันทึกไว้</p>
+            <p class="empty-desc">กดปุ่ม Bookmark ในบทเรียนที่สนใจ บทเรียนนั้นจะขึ้นมาที่หน้านี้ทันที</p>
+            <a href="ColorMatching.html" class="empty-btn">ไปดูบทเรียน</a>
+        </div>
+
+        <!-- พื้นหลังชิ้นจิ๊กซอลอยไปลอยมา -->
+        <div class="puzzle-bg" aria-hidden="true">
+            <span class="puzzle-piece p1"></span>
+            <span class="puzzle-piece p2"></span>
+            <span class="puzzle-piece p3"></span>
+            <span class="puzzle-piece p4"></span>
+            <span class="puzzle-piece p5"></span>
+            <span class="puzzle-piece p6"></span>
+        </div>
+    </main>
+
+    <script src="Bookmark3.js"></script>
+</body>
+</html>

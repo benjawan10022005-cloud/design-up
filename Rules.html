@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Design Rules (Rule of Thirds, One Tone & Less is More)</title>
+    <link rel="stylesheet" href="Rules2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- ปุ่ม Bookmark ลอยติดมุมขวา -->
+    <button type="button" class="banner-bookmark-btn" id="bookmarkBtn" aria-label="Bookmark" title="บันทึกบทเรียนนี้">
+        <svg class="bookmark-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path class="book-body" d="M19 2H9c-1.1 0-2 .9-2 2v1h10c1.1 0 2 .9 2 2v13c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+            <path class="book-cover" d="M15 5H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/>
+            <path class="ribbon" d="M8 5v9l3-2.5 3 2.5V5H8z"/>
+        </svg>
+    </button>
+
+    <!-- แถบเมนูด้านบนสุด -->
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+        <nav class="nav-links" aria-label="เมนูหลัก">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item active">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="MyLearny.html" class="nav-item">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="MyLearny.html#in-progress">• บทเรียนที่เรียนอยู่</a>
+                    <a href="MyLearny.html#completed">• บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="bookmark.html" class="nav-item" id="navBookmarkLink">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="bookmark.html#saved">• รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="profile.html" class="nav-item">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">• ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">• แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">• ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- แบนเนอร์หัวข้อ -->
+    <section class="lesson-banner" aria-label="หัวข้อบทเรียน">
+        <div class="lesson-banner-inner">
+            <h1 class="lesson-banner-title">Poster Design Rules</h1>
+            <div class="paper-squares-row" aria-hidden="true">
+                <span class="paper-square sq-1"></span>
+                <span class="paper-square sq-2"></span>
+                <span class="paper-square sq-3"></span>
+                <span class="paper-square sq-4"></span>
+                <span class="paper-square sq-5"></span>
+                <span class="paper-square sq-6"></span>
+                <span class="paper-square sq-7"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนเกริ่นนำพื้นหลังสีดำมีดาว + สไลด์โปสเตอร์ -->
+    <section class="starry-intro-section" id="introSection">
+        <div class="stars-layer stars-layer-1" aria-hidden="true"></div>
+        <div class="stars-layer stars-layer-2" aria-hidden="true"></div>
+        <div class="starry-intro-container">
+            <div class="intro-left-content">
+                <h2 class="poster-headline">ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</h2>
+                <p class="poster-subtext">
+                    เรียนรู้การจัดองค์ประกอบภาพ จุดสนใจ และสมดุลของพื้นที่ว่างบนโปสเตอร์ <br>
+                    เพื่อให้สื่อสารชัดเจน น่าดึงดูด และดูเป็นมืออาชีพมากยิ่งขึ้น
+                </p>
+            </div>
+            <div class="intro-right-content">
+                <div class="paper-frame-wrapper" id="paperWrapper">
+                    <div class="paper-card" id="paperCard">
+                        <img id="posterImg" src="poster1.jpg" alt="Poster Design Example" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนบทเรียน 3 บท (ตั๋วฝั่งซ้าย + เนื้อหาฝั่งขวา) -->
+    <section class="ticket-menu-section" id="lessonTopics" aria-label="หัวข้อบทเรียน">
+        <div class="ticket-menu-inner">
+            <h2 class="ticket-section-heading">Lesson Topics</h2>
+
+            <div class="topics-showcase-layout">
+                <!-- ฝั่งซ้าย: การ์ดตั๋ว 3 ใบ -->
+                <div class="ticket-sticky-column">
+                    <div class="ticket-cards-stack" id="ticketStack">
+                        <div class="ticket-card ticket-yellow" data-target="rule-of-thirds" tabindex="0" role="button" aria-label="หัวข้อ 1. Rule of Thirds">
+                            <div class="ticket-header-dots">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="ticket-body">
+                                <span class="ticket-badge">01</span>
+                                <h3 class="ticket-title">1. Rule of Thirds</h3>
+                            </div>
+                            <div class="ticket-footer">
+                                <span class="ticket-btn-stub">TOPIC 01</span>
+                            </div>
+                        </div>
+
+                        <div class="ticket-card ticket-orange" data-target="one-tone" tabindex="0" role="button" aria-label="หัวข้อ 2. One Tone">
+                            <div class="ticket-header-dots">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="ticket-body">
+                                <span class="ticket-badge">02</span>
+                                <h3 class="ticket-title">2. One Tone</h3>
+                            </div>
+                            <div class="ticket-footer">
+                                <span class="ticket-btn-stub">TOPIC 02</span>
+                            </div>
+                        </div>
+
+                        <div class="ticket-card ticket-blue" data-target="less-is-more" tabindex="0" role="button" aria-label="หัวข้อ 3. Less is More">
+                            <div class="ticket-header-dots">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="ticket-body">
+                                <span class="ticket-badge">03</span>
+                                <h3 class="ticket-title">3. Less is More</h3>
+                            </div>
+                            <div class="ticket-footer">
+                                <span class="ticket-btn-stub">TOPIC 03</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฝั่งขวา: คอลัมน์กรอบเนื้อหาบทเรียน 3 บท -->
+                <div class="lessons-content-column">
+                    <!-- บทเรียนที่ 1: Rule of Thirds -->
+                    <article class="rule-panel-card theme-yellow" id="rule-of-thirds" aria-labelledby="ruleThirdsTitle">
+                        <div class="rule-panel-header">
+                            <span class="rule-panel-badge">TOPIC 01 • RULE OF THIRDS</span>
+                            <h3 class="rule-panel-title" id="ruleThirdsTitle">Rule of Thirds (กฎสามส่วน)</h3>
+                            <p class="rule-panel-desc">
+                                แบ่งพื้นที่โปสเตอร์เป็น 9 ช่อง เพื่อช่วยจัดวางข้อความและภาพสำคัญให้น่าสนใจ
+                            </p>
+                        </div>
+
+                        <div class="rule-panel-cards">
+                            <div class="rule-info-card">
+                                <h4 class="rule-info-heading">หลักการทำงานของ Rule of Thirds ในงานโปสเตอร์</h4>
+                                <div class="rule-image-box">
+                                    <img src="Ruleposter.jpg" alt="ภาพประกอบหลักการทำงานของ Rule of Thirds ในงานโปสเตอร์">
+                                </div>
+                                <ul class="rule-info-list">
+                                    <li>
+                                        <strong>เส้นแบ่ง 3 ส่วน (Grid Lines):</strong>
+                                        <span>ใช้เส้นแนวนอน 2 เส้น และเส้นแนวตั้ง 2 เส้น แบ่งสัดส่วนพื้นที่ให้ชัดเจน ช่วยให้ไม่วางองค์ประกอบแบบสุ่มหรือลอยไปมา</span>
+                                    </li>
+                                    <li>
+                                        <strong>จุดตัดทั้ง 4 จุด (Power Points):</strong>
+                                        <span>ตำแหน่งที่เส้นตัดกันคือจุดวาง "จุดเด่น" ของโปสเตอร์ เช่น พาดหัวสำคัญ ภาพตัวแบบ หรือไอคอนหลัก เพื่อให้สายตาหยุดมองตรงจุดนี้ก่อน</span>
+                                    </li>
+                                    <li>
+                                        <strong>เส้นนำสายตา (Lines):</strong>
+                                        <span>แนวเส้นขอบฟ้า เส้นถนน หรือแถวข้อความที่วางตามเส้นแนวนอนหรือแนวตั้ง ช่วยนำสายตาผู้ดูให้ไหลไปตามโครงสร้างของโปสเตอร์ได้อย่างลื่นไหล</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-info-card">
+                                <h4 class="rule-info-heading">วิธีนำไปประยุกต์ใช้จริงกับโปสเตอร์</h4>
+                                <div class="rule-image-box">
+                                    <img src="Ruleposter1.jpg" alt="ภาพประกอบวิธีนำไปประยุกต์ใช้จริงกับโปสเตอร์">
+                                </div>
+                                <ul class="rule-info-list">
+                                    <li>
+                                        <strong>วางจุดเด่น (Focal Point) ไว้ตรงจุดตัด:</strong>
+                                        <span>แทนที่จะวางรูปหลักหรือหัวข้อใหญ่ไว้กึ่งกลางภาพ ลองขยับไปวางแถวเส้นตัดซ้ายบนหรือขวามือ จะช่วยให้โปสเตอร์ดูมีมิติและไม่แข็งทื่อ</span>
+                                    </li>
+                                    <li>
+                                        <strong>แบ่งพื้นที่ข้อความและภาพ:</strong>
+                                        <span>ใช้ฝั่งหนึ่งเป็นพื้นที่ของภาพหรือตัวแบบหลัก (เช่น 2 คอลัมน์) และอีกฝั่งเป็นพื้นที่วางข้อความพาดหัว รายละเอียด หรือพื้นที่ว่าง (เช่น 1 คอลัมน์) จะช่วยแยกชั้นข้อมูลได้ชัดเจนขึ้น</span>
+                                    </li>
+                                    <li>
+                                        <strong>วางเส้นขอบฟ้าหรือเส้นแบ่งตามแนวนอน:</strong>
+                                        <span>ถ้าโปสเตอร์มีฉากหลังที่เป็นวิว ทะเล หรือเส้นขอบฟ้า การวางเส้นระดับให้อยู่บนเส้นแนวนอนเส้นบนหรือเส้นล่าง (แทนที่จะผ่าครึ่งภาพพอดี) จะทำให้สัดส่วนดูน่าสนใจกว่ามาก</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- บทเรียนที่ 2: One Tone -->
+                    <article class="rule-panel-card theme-orange" id="one-tone" aria-labelledby="oneToneTitle">
+                        <div class="rule-panel-header">
+                            <span class="rule-panel-badge">TOPIC 02 • ONE TONE</span>
+                            <h3 class="rule-panel-title" id="oneToneTitle">One Tone (การใช้สีโทนเดียว หรือ Monochromatic Color Scheme)</h3>
+                            <p class="rule-panel-desc">
+                                เทคนิคการเลือกใช้สีหลักเพียงสีเดียว (Base Hue) แล้วนำมาปรับเพิ่ม-ลดความเข้ม ความสว่าง หรือความสดของสีในเฉดเดียวกัน เพื่อให้โปสเตอร์ดูมีเอกลักษณ์ สบายตา คุมอารมณ์ความรู้สึกได้ง่าย และไม่มีสีอื่นมาแย่งความสนใจ
+                            </p>
+                        </div>
+
+                        <div class="rule-panel-cards">
+                            <div class="rule-info-card">
+                                <h4 class="rule-info-heading">หลักการสร้างระดับค่าน้ำหนักสี (Values & Tints)</h4>
+                                <div class="rule-image-box">
+                                    <img src="OneTone.jpg" alt="ภาพประกอบหลักการสร้างระดับค่าน้ำหนักสี Tint, Shade, Tone">
+                                </div>
+                                <ul class="rule-info-list">
+                                    <li>
+                                        <strong>Tint (ผสมสีขาว):</strong>
+                                        <span>เพิ่มความสว่าง เหมาะสำหรับทำพื้นหลัง (Background) หรือกรอบข้อความ เพื่อให้งานดูโปร่ง สบายตา</span>
+                                    </li>
+                                    <li>
+                                        <strong>Shade (ผสมสีดำ):</strong>
+                                        <span>เพิ่มความเข้มมืด เหมาะสำหรับทำข้อความพาดหัว (Headline) หรือเส้นขอบ เพื่อสร้างความเด่นชัด อ่านง่าย</span>
+                                    </li>
+                                    <li>
+                                        <strong>Tone (ผสมสีเทา):</strong>
+                                        <span>ลดความฉูดฉาด เหมาะสำหรับองค์ประกอบรอง เพื่อให้งานดูนุ่มนวลและเป็นธรรมชาติ</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-info-card">
+                                <h4 class="rule-info-heading">เทคนิคการนำไปจัดวางในโปสเตอร์ (Practical Tips)</h4>
+                                <div class="rule-image-box">
+                                    <img src="OneTone3.jpg" alt="ภาพประกอบเทคนิคการจัดวางสีโทนเดียวในโปสเตอร์">
+                                </div>
+                                <ul class="rule-info-list">
+                                    <li>
+                                        <strong>สร้าง Contrast ด้วยน้ำหนักสี:</strong>
+                                        <span>ใช้สีเข้มสุดกับข้อความสำคัญ (Headline) และสีอ่อนสุดกับพื้นหลัง เพื่อไม่ให้ข้อความกลืนไปกับภาพ</span>
+                                    </li>
+                                    <li>
+                                        <strong>ใช้ระดับสีคุม Visual Hierarchy:</strong>
+                                        <span>กำหนดความเข้มตามลำดับความสำคัญ เช่น หัวข้อหลัก (เข้ม 100%) → หัวข้อรอง (เข้ม 70%) → พื้นหลัง (อ่อน 15%)</span>
+                                    </li>
+                                    <li>
+                                        <strong>ลดความน่าเบื่อด้วย Texture หรือ Pattern:</strong>
+                                        <span>หากใช้สีโทนเดียวแล้วรู้สึกว่างานดูเรียบเกินไป สามารถใส่พื้นผิว (Texture) ลายเส้น หรือเงา เพื่อเพิ่มมิติโดยไม่ต้องเพิ่มสีใหม่</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- บทเรียนที่ 3: Less is More -->
+                    <article class="rule-panel-card theme-blue" id="less-is-more" aria-labelledby="lessIsMoreTitle">
+                        <div class="rule-panel-header">
+                            <span class="rule-panel-badge">TOPIC 03 • LESS IS MORE</span>
+                            <h3 class="rule-panel-title" id="lessIsMoreTitle">Less is More (น้อยแต่มาก)</h3>
+                            <p class="rule-panel-desc">
+                                คือหลักคิดสำคัญในการออกแบบที่เน้น "ตัดสิ่งที่ไม่จำเป็นหรือรบกวนสายตาออกไป เพื่อขับเน้นข้อความและภาพหลักที่สำคัญที่สุดให้โดดเด่นและเข้าใจง่าย" สำหรับงานโปสเตอร์—โดยเฉพาะโปสเตอร์ดิจิทัลหรือโซเชียลมีเดียที่คนมักกวาดสายตาแค่ไม่กี่วินาที—หลักนี้ช่วยให้โปสเตอร์ไม่ดูแน่นหรือรกจนล้น และทำให้สารหลักพุ่งเข้าหาคนดูได้ตรงจุด
+                            </p>
+                        </div>
+
+                        <div class="rule-panel-cards">
+                            <div class="rule-info-card">
+                                <h4 class="rule-info-heading">หลักการทำงานของ Less is More ในการทำโปสเตอร์</h4>
+                                <div class="rule-image-box">
+                                    <img src="LessIsMore.jpg" alt="ภาพประกอบหลักการทำงานของ Less is More ในการทำโปสเตอร์">
+                                </div>
+                                <ul class="rule-info-list">
+                                    <li>
+                                        <strong>คัดกรองเนื้อหาให้เหลือเฉพาะหัวใจ (Essential Content Only):</strong>
+                                        <span>แยกให้ออกว่าข้อมูลไหน "ต้องรู้ทันที" (เช่น ชื่ออีเวนต์ ข้อความหลัก หรือจุดเด่นสินค้า) กับข้อมูลไหนที่ "ค่อยไปอ่านต่อในแคปชันหรือหน้าเว็บ"</span>
+                                    </li>
+                                    <li>
+                                        <strong>ลดองค์ประกอบตกแต่งที่ซ้ำซ้อน:</strong>
+                                        <span>ไอคอน สติกเกอร์ เส้นกรอบ หรือลวดลายตกแต่ง หากใส่แล้วไม่ได้ช่วยสื่อความหมายเพิ่ม ควรตัดออกเพื่อเปิดทางให้องค์ประกอบหลัก</span>
+                                    </li>
+                                    <li>
+                                        <strong>เปิดพื้นที่ว่างให้ทำงาน (Negative / White Space):</strong>
+                                        <span>พื้นที่โล่งรอบตัวอักษรและภาพหลักช่วยพักสายตา และทำให้จุดเด่นดูชัดขึ้นโดยไม่ต้องตะโกนด้วยขนาดหรือสีที่ฉูดฉาดเกินไป</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-info-card">
+                                <h4 class="rule-info-heading">วิธีนำไปประยุกต์ใช้จริงกับโปสเตอร์</h4>
+                                <div class="rule-image-box">
+                                    <img src="LessIsMore1.jpg" alt="ภาพประกอบวิธีนำไปประยุกต์ใช้จริงกับโปสเตอร์">
+                                </div>
+                                <ul class="rule-info-list">
+                                    <li>
+                                        <strong>ตั้งโจทย์ "1 จุดเด่นหลักต่อ 1 โปสเตอร์":</strong>
+                                        <span>เลือกว่างานนี้จะให้คนจำอะไรที่สุด—พาดหัวสั้นๆ รูปภาพหลัก หรือตัวเลข/วันที่สำคัญ แล้วจัดลำดับความสำคัญให้ชัดเจน</span>
+                                    </li>
+                                    <li>
+                                        <strong>ย่อข้อความให้กระชับ (Concise Copy):</strong>
+                                        <span>เปลี่ยนประโยคยาวๆ เป็นคำหรือวลีสั้นๆ ที่อ่านจบในเสี้ยววินาที เช่น แทนที่จะเขียนยาวเป็นย่อหน้า ให้สรุปเป็นหัวข้อหลักแล้วค่อยลงรายละเอียดรอง</span>
+                                    </li>
+                                    <li>
+                                        <strong>จำกัดจำนวนจุดดึงดูดสายตา:</strong>
+                                        <span>หลีกเลี่ยงการใส่ตัวอักษรหลายฟอนต์หรือใส่เอฟเฟกต์หลายชั้นในจุดเดียว เพราะจะทำให้คนดูไม่รู้ว่าควรโฟกัสตรงไหนก่อน</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <main id="mainContent"></main>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนวิดีโอ 3 คลิป แยกมาอยู่กึ่งกลางด้านล่างเต็มความกว้าง ต่อจากบทเรียนทั้งหมด -->
+    <section class="rules-video-section-standalone" id="rulesVideos" aria-label="วิดีโอแนะนำกฎการออกแบบโปสเตอร์">
+        <div class="rules-video-standalone-inner">
+            <div class="rules-video-header">
+                <h3 class="rules-video-title">Recommended Poster Design Videos</h3>
+            </div>
+
+            <div class="youtube-grid-container">
+                <div class="youtube-card" data-video-id="WjszTRbt8X8&t=7s" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img src="photography.avif" alt="คลิปที่ 1 Rule of Thirds" class="youtube-thumb">
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="youtube-duration">04:58</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="EkkCrossCutting.jpg" alt="Channel Avatar" class="youtube-avatar">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">เข้าใจกฏสามส่วนได้ง่ายๆ (ใน 5 นาที) | the rule of thirds | travel photography | Cross Cutting</h4>
+                            <p class="youtube-channel">Anne - Ekk CrossCutting </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="youtube-card" data-video-id="S_fVIfYSE00&t=10s" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img src="STREET.avif" alt="คลิปที่ 2 One Tone" class="youtube-thumb">
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="youtube-duration">06:36</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="WalkLikeAlice.jpg" alt="Channel Avatar" class="youtube-avatar">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">Rule of thirds and STREET PHOTOGRAPHY</h4>
+                            <p class="youtube-channel">Walk Like Alice</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="youtube-card" data-video-id="d11EIx3mD-M&t=2s" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img src="Rule.avif" alt="คลิปที่ 3 Less is More" class="youtube-thumb">
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="youtube-duration">04:33</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img src="DesignMeee.jpg" alt="Channel Avatar" class="youtube-avatar">
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">ออกแบบได้ถ่ายรูปสวยด้วยกฎ 1ข้อ ช่วยจัดองค์ประกอบภาพ : กฎสามส่วน The Rule of Thirds</h4>
+                            <p class="youtube-channel">DesignMeee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ปุ่มดูความคืบหน้าใน My Learny -->
+            <div class="mylearny-cta-wrapper">
+                <a href="MyLearny.html" class="back-to-mylearny-btn" id="myLearnyCtaBtn">ดูความคืบหน้าใน My Learny →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Popup เล่นวิดีโอ -->
+    <div id="videoPlayerModal" class="video-modal-overlay" style="display: none;">
+        <div class="video-modal-container layout-landscape" id="videoModalContainer">
+            <button type="button" class="video-modal-close" id="closeVideoModalBtn">×</button>
+            <div class="video-player-side">
+                <div class="video-frame-wrapper" id="videoFrameWrapper">
+                    <video id="localVideoPlayer" controls playsinline preload="metadata">
+                        เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+                    </video>
+                </div>
+            </div>
+            <div class="video-sidebar-side">
+                <h3 id="modalVideoTitle" class="modal-v-title">ชื่อวิดีโอ</h3>
+                <p id="modalVideoChannel" class="modal-v-channel">ชื่อช่อง</p>
+                <div>
+                    <a id="youtubeExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="youtube-external-btn">
+                        ▶ เปิดดูบน YouTube ↗
+                    </a>
+                </div>
+                <hr class="modal-divider">
+                <div class="timestamps-section">
+                    <h4><span class="icon">⏱️</span> ช่วงเวลาสำคัญ (Interactive Timestamps)</h4>
+                    <ul id="timestampList" class="timestamp-list"></ul>
+                </div>
+                <div class="takeaways-section">
+                    <h4><span class="icon">💡</span> ข้อสรุปสำคัญ (Key Takeaways)</h4>
+                    <ul id="takeawayList" class="takeaway-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ========================================================
+     ส่วนกิจกรรมรวมท้ายบท: ภารกิจโปสเตอร์ 1 เฟรม ครบ 3 กฎ
+     ======================================================== -->
+<section class="poster-activity-section" id="posterActivity">
+    <div class="activity-container">
+
+        <!-- หัวข้อกิจกรรม -->
+        <div class="activity-header">
+            <span class="activity-badge">End-of-Chapter Challenge</span>
+            <h2 class="activity-title">ภารกิจโปสเตอร์ 1 เฟรม ครบ 3 กฎ</h2>
+            <p class="activity-subtitle">ลองจัดโปสเตอร์ 1 เฟรมด้วย Rule of Thirds, One Tone และ Less is More</p>
+        </div>
+
+        <!-- ขั้นตอน 3 Steps -->
+        <div class="activity-steps-grid">
+            <div class="step-card">
+                <div class="step-num">Step 1</div>
+                <h3>Less is More</h3>
+                <p>เหลือเฉพาะภาพหลัก หัวข้อสั้นๆ และพื้นที่ว่าง</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">Step 2</div>
+                <h3>Rule of Thirds</h3>
+                <p>วางจุดเด่นใกล้จุดตัดตาราง 9 ช่อง</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">Step 3</div>
+                <h3>One Tone</h3>
+                <p>คุมโทนสีเดียว พื้นหลังสว่าง ข้อความเข้ม</p>
+            </div>
+        </div>
+
+        <!-- 1) โซนเลือกโจทย์ -->
+        <div class="activity-panel">
+            <h3 class="panel-title">1. เลือกโจทย์</h3>
+            <div class="mission-buttons">
+                <button type="button" class="mission-btn active" data-title="เที่ยวทะเลบางแสน" data-sub="ลมทะเลและพระอาทิตย์ตก" data-cta="ดูรายละเอียด">
+                    🏖️ ท่องเที่ยว
+                </button>
+                <button type="button" class="mission-btn" data-title="Coffee & Craft" data-sub="ดริปกาแฟสไตล์มินิมอล" data-cta="สำรองที่นั่ง">
+                    ☕ อีเวนต์
+                </button>
+                <button type="button" class="mission-btn" data-title="Less is More" data-sub="จัดองค์ประกอบภาพให้ชัด" data-cta="อ่านต่อ">
+                    🎨 คอนเทนต์
+                </button>
+            </div>
+        </div>
+
+        <!-- 2) โซนทดลองจัดวาง -->
+        <div class="activity-panel">
+            <div class="panel-header-row">
+                <h3 class="panel-title">2. ทดลองจัดวาง</h3>
+                <div class="controls-toolbar">
+                    <button type="button" id="toggleGridBtn" class="tool-btn active">
+                        📐 ตาราง 9 ช่อง
+                    </button>
+                    <div class="color-picker-group">
+                        <span>โทนสี:</span>
+                        <button type="button" class="color-dot active" data-color="orange" style="background: #ff6600;" title="ส้ม"></button>
+                        <button type="button" class="color-dot" data-color="blue" style="background: #2563eb;" title="น้ำเงิน"></button>
+                        <button type="button" class="color-dot" data-color="green" style="background: #059669;" title="เขียว"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-canvas-wrapper" id="posterCanvas" data-theme="orange">
+                <div class="grid-overlay" id="gridOverlay">
+                    <div class="grid-line v1"></div>
+                    <div class="grid-line v2"></div>
+                    <div class="grid-line h1"></div>
+                    <div class="grid-line h2"></div>
+                    <span class="power-point top-left" data-pos="top-left"></span>
+                    <span class="power-point top-right" data-pos="top-right"></span>
+                    <span class="power-point bottom-left" data-pos="bottom-left"></span>
+                    <span class="power-point bottom-right" data-pos="bottom-right"></span>
+                </div>
+
+                <div class="poster-element focal-point" id="focalElement" data-position="top-left">
+                    <span class="element-tag">จุดเด่น</span>
+                    <div class="element-content">
+                        <h4 id="canvasTitle">เที่ยวทะเลบางแสน</h4>
+                        <p id="canvasSub">ลมทะเลและพระอาทิตย์ตก</p>
+                    </div>
+                </div>
+
+                <div class="poster-element cta-point" id="ctaElement">
+                    <span id="canvasCta">ดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <div class="position-selector">
+                <span>จุดตัด:</span>
+                <button type="button" class="pos-btn active" data-pos="top-left">ซ้ายบน</button>
+                <button type="button" class="pos-btn" data-pos="top-right">ขวาบน</button>
+                <button type="button" class="pos-btn" data-pos="bottom-left">ซ้ายล่าง</button>
+                <button type="button" class="pos-btn" data-pos="bottom-right">ขวาล่าง</button>
+            </div>
+        </div>
+
+        <!-- 3) โซนเช็กลิสต์ & ปุ่มบันทึก -->
+        <div class="activity-panel">
+            <h3 class="panel-title">3. เช็กลิสต์และสะท้อนคิด</h3>
+            <div class="checklist-group">
+                <label class="check-item">
+                    <input type="checkbox" id="chkLess">
+                    <span><b>Less is More:</b> ตัดส่วนเกินออกและเหลือพื้นที่ว่าง</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="chkThirds">
+                    <span><b>Rule of Thirds:</b> วางจุดเด่นใกล้จุดตัด 9 ช่อง</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="chkTone">
+                    <span><b>One Tone:</b> คุมโทนสีเดียวและอ่านง่าย</span>
+                </label>
+            </div>
+
+            <div class="reflection-box">
+                <h4>คำถามสะท้อนคิด</h4>
+                <div class="ref-q">
+                    <p>1. หลังตัดส่วนที่ไม่จำเป็นออก (Less is More) โปสเตอร์ดูง่ายขึ้นตรงไหน?</p>
+                    <textarea id="refAns1" placeholder="พิมพ์คำตอบสั้นๆ..."></textarea>
+                </div>
+                <div class="ref-q">
+                    <p>2. การขยับจุดเด่นใกล้จุดตัด (Rule of Thirds) และคุมสี (One Tone) ทำให้จุดไหนเด่นขึ้น?</p>
+                    <textarea id="refAns2" placeholder="พิมพ์คำตอบสั้นๆ..."></textarea>
+                </div>
+            </div>
+
+            <!-- กลุ่มปุ่มล่างสุดของกิจกรรม -->
+            <div class="save-action-row">
+                <button type="button" id="btnSaveActivity" class="btn-save-progress">
+                    บันทึกภารกิจ
+                </button>
+                <a href="MyLearny.html" class="btn-view-mylearny">
+                    ดูความคืบหน้าใน My Learny →
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+    <!-- ส่วน Footer -->
+    <footer class="footer-section">
+        <div class="stars-container" id="starsContainerFooter"></div>
+        <div class="footer-inner-container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">Start a Conversation</h3>
+                    <a href="mailto:hello@designup.com" class="footer-email-link">
+                        <span class="footer-plus-icon">+</span>
+                        Email Me
+                    </a>
+                </div>
+                <div class="footer-nav-col">
+                    <a href="DesignUp.html">HOME</a>
+                    <a href="ColorMatching.html">LESSON</a>
+                    <a href="MyLearny.html">MY LEARNY</a>
+                    <a href="bookmark.html">BOOKMARK</a>
+                    <a href="profile.html">PROFILE</a>
+                </div>
+                <div class="footer-contact-col">
+                    <p>123-456-7890</p>
+                    <p>hello@designup.com</p>
+                    <p>Bangkok, Thailand 10110</p>
+                </div>
+                <div class="footer-meta-col">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Accessibility Statement</a>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-brand-mark">
+                <h2>DESIGN <span>up!</span></h2>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 by Design Up! . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Rules3.js"></script>
+</body>
+</html>

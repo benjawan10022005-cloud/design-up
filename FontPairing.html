@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Pairing</title>
+    <!-- เชื่อมโยงไฟล์ CSS -->
+    <link rel="stylesheet" href="FontPairing2.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Prompt:wght@300;400;500;600;700;800&family=Charm:wght@400;700&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- ปุ่ม Bookmark ลอยติดมุมขวา -->
+    <button type="button" class="banner-bookmark-btn" id="bookmarkBtn" aria-label="Bookmark" title="บันทึกบทเรียนนี้">
+        <svg class="bookmark-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path class="book-body" d="M19 2H9c-1.1 0-2 .9-2 2v1h10c1.1 0 2 .9 2 2v13c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+            <path class="book-cover" d="M15 5H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/>
+            <path class="ribbon" d="M8 5v9l3-2.5 3 2.5V5H8z"/>
+        </svg>
+    </button>
+
+    <!-- แถบเมนูด้านบนสุด (Header / Navbar) -->
+    <header class="navbar">
+        <a href="DesignUp.html" class="logo-brand" title="กลับไปหน้าแรก">
+            <svg class="logo-icon-svg" viewBox="0 0 110 100" width="38" height="35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 10H52C78.5 10 98 27.9 98 50C98 72.1 78.5 90 52 90H44V66H52C64.5 66 74 58.8 74 50C74 41.2 64.5 34 52 34H34V47L10 68V10Z" fill="#ffffff"/>
+                <path d="M10 76L44 46L56 56L34 75V95L22 99V76H10Z" fill="#ffffff"/>
+            </svg>
+            <div class="logo-text-stack">
+                <span>Design</span>
+                <span>Up</span>
+            </div>
+        </a>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+            <div class="nav-dropdown">
+                <a href="#top" class="nav-item active">Lesson <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <span class="dropdown-header">หมวดหมู่บทเรียน</span>
+                    <a href="ColorMatching.html">• จับคู่สีให้เข้ากัน</a>
+                    <a href="Rules.html">• ออกแบบโปสเตอร์ให้สวยด้วยกฎ 3 ข้อ</a>
+                    <a href="Layout.html">• จัดวางภาพและข้อความให้น่าอ่าน</a>
+                    <a href="FontPairing.html">• เลือกฟอนต์อย่างไรให้งานไม่ดูรก</a>
+                    <a href="Creative.html">• เทคนิคการหาไอเดีย</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable">My Learny <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="MyLearny.html#in-progress">• บทเรียนที่เรียนอยู่</a>
+                    <a href="MyLearny.html#completed">• บทเรียนที่เรียนแล้ว</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable">BookMark <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="Bookmark.html#saved">• รายการที่บันทึกไว้</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="javascript:void(0)" class="nav-item unclickable">Profile <span class="arrow-down">▾</span></a>
+                <div class="dropdown-menu dropdown-right">
+                    <a href="profile.html#info">• ข้อมูลผู้ใช้</a>
+                    <a href="profile.html#edit">• แก้ไขข้อมูลส่วนตัว</a>
+                    <a href="profile.html#notifications">• ตั้งค่าการแจ้งเตือน</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- แถบสีส้ม Hero + แท่นปุ่มคีย์บอร์ด 6 ตัวอักษร -->
+    <section class="font-hero" aria-label="Font Pairing Hero">
+        <div class="font-hero-inner">
+            <h1 class="font-hero-title">Font Pairing</h1>
+            <div class="keycap-tray" id="keycapBoard" role="group" aria-label="ปุ่มคีย์บอร์ดตัวอักษร">
+                <button type="button" class="mini-key key-blue is-active" data-key="0">F</button>
+                <button type="button" class="mini-key key-green" data-key="1">O</button>
+                <button type="button" class="mini-key key-yellow" data-key="2">N</button>
+                <button type="button" class="mini-key key-red" data-key="3">T</button>
+                <button type="button" class="mini-key key-cream" data-key="4">S</button>
+                <button type="button" class="mini-key key-orange" data-key="5">P</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- พื้นหลังสีดำมีดาววิบวับ + คำอธิบาย + การ์ด 4 ช่อง Flip It หมุนคนละทางวนลูป -->
+    <section class="intro-starry-section" aria-label="ความหมายของการเลือกฟอนต์">
+        <div class="starry-layer" id="starryLayer" aria-hidden="true"></div>
+        <div class="intro-starry-inner">
+            <div class="intro-text-col">
+                <h2 class="intro-heading">เลือกฟอนต์อย่างไรไม่ให้งานดูรก</h2>
+                <p class="intro-desc">
+                    การเลือกฟอนต์ตั้งแต่ 2 แบบขึ้นไปมาใช้ร่วมกันในงานออกแบบเดียว เพื่อให้เกิดความแตกต่างที่พอดี แยกลำดับความสำคัญได้ชัด และอ่านง่ายโดยไม่ดูรกหรือตีกัน
+                </p>
+            </div>
+            <div class="intro-visual-col">
+                <div class="flip-grid-stage" id="flipGridStage" aria-label="การ์ด Flip It วนลูป">
+                    <div class="flip-card card-tl theme-purple-green" data-card="tl">
+                        <span class="card-word flip-word pos-top-left">Flip</span>
+                    </div>
+                    <div class="flip-card card-tr theme-yellow-dark" data-card="tr">
+                        <span class="card-word it-word pos-top-right">It</span>
+                    </div>
+                    <div class="flip-card card-bl theme-forest-pink" data-card="bl">
+                        <span class="card-word flip-word pos-bottom-left">Flip</span>
+                    </div>
+                    <div class="flip-card card-br theme-coral-yellow" data-card="br">
+                        <span class="card-word it-word pos-bottom-right">It</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- พื้นขาว: ฝั่งซ้ายดินสอ 3 แท่ง 3 สี + ฝั่งขวากรอบบทเรียน -->
+    <section class="pencil-lesson-section" id="lesson-detail-stage" aria-label="สารบัญและเนื้อหาบทเรียน">
+        <div class="pencil-lesson-layout">
+            <!-- ฝั่งซ้าย: ดินสอ 3 แท่งชิดซ้าย -->
+            <div class="pencil-nav-list">
+                <button type="button" class="pencil-row pencil-pink" data-topic="topic-1">
+                    <span class="pencil-shaft">
+                        <span class="pencil-label">1. Font Classification &amp; Anatomy</span>
+                    </span>
+                    <span class="pencil-wood"></span>
+                    <span class="pencil-tip"></span>
+                </button>
+                <button type="button" class="pencil-row pencil-blue" data-topic="topic-2">
+                    <span class="pencil-shaft">
+                        <span class="pencil-label">2. The Golden Rules of Pairing</span>
+                    </span>
+                    <span class="pencil-wood"></span>
+                    <span class="pencil-tip"></span>
+                </button>
+                <button type="button" class="pencil-row pencil-green" data-topic="topic-3">
+                    <span class="pencil-shaft">
+                        <span class="pencil-label">3. Matching by Mood &amp; Context</span>
+                    </span>
+                    <span class="pencil-wood"></span>
+                    <span class="pencil-tip"></span>
+                </button>
+            </div>
+
+            <!-- ฝั่งขวา: กรอบบทเรียนเรียงถัดลงมาตามลำดับ -->
+            <div class="lesson-detail-stack" id="lessonDetailStack">
+                <!-- กรอบบทที่ 1 -->
+                <aside class="lesson-detail-panel" id="lessonDetailPanel" aria-live="polite">
+                    <div class="lesson-detail-box topic-theme-pink" id="lessonDetailBox">
+                        <h3 class="detail-title" id="detailTitle">Font Classification &amp; Anatomy (รู้จักประเภทฟอนต์)</h3>
+                        <ul class="detail-list" id="detailList">
+                            <li>
+                                <strong>ฟอนต์มีหัว / Serif:</strong> ดูเป็นทางการ น่าเชื่อถือ และมีความประเพณีสูง (เช่น TH Sarabun, Times New Roman) เหมาะกับงานหนังสือ เอกสาร หรือหัวข้อที่ต้องการความน่าเชื่อถือ
+                            </li>
+                            <li>
+                                <strong>ฟอนต์ไม่มีหัว / Sans-serif:</strong> ดูทันสมัย สะอาด สบายตา อ่านง่ายบนหน้าจอดิจิทัล (เช่น Sukhumvit Tadmai, Prompt, Helvetica) เหมาะกับเนื้อหาหลัก เว็บไซต์ และอินเทอร์เฟซ
+                            </li>
+                            <li>
+                                <strong>ฟอนต์ลายมือ / Script &amp; Handwritten:</strong> สื่อถึงความเป็นกันเอง สร้างสรรค์ หรือความประณีต มีความพลิ้วไหว เหมาะกับลายเซ็น การ์ดอวยพร หรือข้อความเน้นอารมณ์
+                            </li>
+                            <li>
+                                <strong>ฟอนต์ประดิษฐ์ / Display:</strong> มีรูปทรงและเอกลักษณ์เฉพาะตัวสูงเพื่อสะดุดตา ใช้เป็นหัวเรื่องขนาดใหญ่หรือโลโก้ ไม่ควรใช้เป็นตัวหนังสือเนื้อหา เพราะอ่านยาก
+                            </li>
+                        </ul>
+                        <div class="detail-carousel" id="detailCarousel" aria-label="สไลด์ภาพประกอบบทเรียน 10 รูป">
+                            <button type="button" class="carousel-arrow prev-btn" id="prevSlideBtn" aria-label="รูปก่อนหน้า">&lsaquo;</button>
+                            <div class="carousel-viewport" id="carouselViewport">
+                                <div class="carousel-slide is-active" data-index="0">
+                                    <img src="Font.jpg" alt="ภาพที่ 1" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 1 / 10</span>
+                                        <strong>Serif &amp; Sans-serif</strong>
+                                        <small>Font.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="1">
+                                    <img src="Font1.jpg" alt="ภาพที่ 2" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 2 / 10</span>
+                                        <strong>Script &amp; Handwritten</strong>
+                                        <small>Font1.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="2">
+                                    <img src="Font2.jpg" alt="ภาพที่ 3" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 3 / 10</span>
+                                        <strong>Display Type</strong>
+                                        <small>Font2.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="3">
+                                    <img src="Font3.jpg" alt="ภาพที่ 4" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 4 / 10</span>
+                                        <strong>Cap Height &amp; x-Height</strong>
+                                        <small>Font3.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="4">
+                                    <img src="Font4.jpg" alt="ภาพที่ 5" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 5 / 10</span>
+                                        <strong>Ascender &amp; Descender</strong>
+                                        <small>Font4.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="5">
+                                    <img src="Font5.jpg" alt="ภาพที่ 6" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 6 / 10</span>
+                                        <strong>Baseline &amp; Leading</strong>
+                                        <small>Font5.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="6">
+                                    <img src="Font6.jpg" alt="ภาพที่ 7" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 7 / 10</span>
+                                        <strong>Kerning &amp; Tracking</strong>
+                                        <small>Font6.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="7">
+                                    <img src="Font7.jpg" alt="ภาพที่ 8" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 8 / 10</span>
+                                        <strong>Font Weight Contrast</strong>
+                                        <small>Font7.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="8">
+                                    <img src="Font8.jpg" alt="ภาพที่ 9" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 9 / 10</span>
+                                        <strong>Editorial Hierarchy</strong>
+                                        <small>Font8.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="9">
+                                    <img src="Font10.jpg" alt="ภาพที่ 10" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 10 / 10</span>
+                                        <strong>UI &amp; Web Typography</strong>
+                                        <small>Font10.jpg</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-arrow next-btn" id="nextSlideBtn" aria-label="รูปถัดไป">&rsaquo;</button>
+                        </div>
+                        <div class="carousel-dots" id="carouselDots" aria-label="ตัวบอกลำดับรูป 10 รูป">
+                            <button type="button" class="carousel-dot is-active" data-dot="0" aria-label="รูปที่ 1"></button>
+                            <button type="button" class="carousel-dot" data-dot="1" aria-label="รูปที่ 2"></button>
+                            <button type="button" class="carousel-dot" data-dot="2" aria-label="รูปที่ 3"></button>
+                            <button type="button" class="carousel-dot" data-dot="3" aria-label="รูปที่ 4"></button>
+                            <button type="button" class="carousel-dot" data-dot="4" aria-label="รูปที่ 5"></button>
+                            <button type="button" class="carousel-dot" data-dot="5" aria-label="รูปที่ 6"></button>
+                            <button type="button" class="carousel-dot" data-dot="6" aria-label="รูปที่ 7"></button>
+                            <button type="button" class="carousel-dot" data-dot="7" aria-label="รูปที่ 8"></button>
+                            <button type="button" class="carousel-dot" data-dot="8" aria-label="รูปที่ 9"></button>
+                            <button type="button" class="carousel-dot" data-dot="9" aria-label="รูปที่ 10"></button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- กรอบบทที่ 2 -->
+                <aside class="lesson-detail-panel" id="lessonDetailPanel2" aria-live="polite">
+                    <div class="lesson-detail-box topic-theme-blue" id="lessonDetailBox2">
+                        <h3 class="detail-title" id="detailTitle2">The Golden Rules of Pairing (กฎเหล็กการจับคู่)</h3>
+                        <ul class="detail-list" id="detailList2">
+                            <li>
+                                <strong>Rule of 2 (จำกัด 2–3 ฟอนต์):</strong> กำหนดฟอนต์หลักสำหรับหัวข้อ และฟอนต์รองสำหรับเนื้อหา เพื่อคุมความสะอาดของ layout
+                            </li>
+                            <li>
+                                <strong>Contrast &amp; Hierarchy (สร้างความต่างอย่างชัดเจน):</strong>
+                                <ul class="detail-sublist">
+                                    <li><strong>ขนาด (Size):</strong> หัวข้อต้องโตกว่าเนื้อหาชัดเจน</li>
+                                    <li><strong>น้ำหนัก (Weight):</strong> ใช้ตัวหนา (Bold) ดึงสายตาในจุดสำคัญ และตัวปกติ (Regular) สำหรับอ่านยาวๆ</li>
+                                    <li><strong>สี (Color):</strong> ใช้สีเข้ม/สดกับส่วนที่ต้องการเน้น และสีโทนเย็น/นุ่มกับเนื้อหา</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Do's &amp; Don'ts:</strong>
+                                <ul class="detail-sublist">
+                                    <li><strong>Do:</strong> จับคู่ฟอนต์ต่างประเภทกันอย่างลงตัว เช่น ฟอนต์ประดิษฐ์ (หัวข้อ) + ฟอนต์ไม่มีหัว (เนื้อหา)</li>
+                                    <li><strong>Don't:</strong> จับคู่ฟอนต์ที่ใกล้เคียงกันเกินไป (เช่น ไม่มีหัว 2 แบบที่ต่างกันแค่เล็กน้อย) เพราะจะดูเหมือนพิมพ์ผิดพลาดมากกว่าตั้งใจ</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <div class="detail-carousel" id="detailCarousel2" aria-label="สไลด์ภาพประกอบบทที่ 2 จำนวน 5 รูป">
+                            <button type="button" class="carousel-arrow prev-btn" id="prevSlideBtn2" aria-label="รูปก่อนหน้า">&lsaquo;</button>
+                            <div class="carousel-viewport" id="carouselViewport2">
+                                <div class="carousel-slide is-active" data-index="0">
+                                    <img src="Golden1.jpg" alt="ภาพประกอบบทที่ 2 รูปที่ 1" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 1 / 5</span>
+                                        <strong>Rule of 2</strong>
+                                        <small>Golden1.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="1">
+                                    <img src="Golden2.jpg" alt="ภาพประกอบบทที่ 2 รูปที่ 2" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 2 / 5</span>
+                                        <strong>Size &amp; Hierarchy</strong>
+                                        <small>Golden2.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="2">
+                                    <img src="Golden3.jpg" alt="ภาพประกอบบทที่ 2 รูปที่ 3" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 3 / 5</span>
+                                        <strong>Weight Contrast</strong>
+                                        <small>Golden3.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="3">
+                                    <img src="Golden5.jpg" alt="ภาพประกอบบทที่ 2 รูปที่ 4" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 4 / 5</span>
+                                        <strong>Color Contrast</strong>
+                                        <small>Golden5.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="4">
+                                    <img src="Golden6.jpg" alt="ภาพประกอบบทที่ 2 รูปที่ 5" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 5 / 5</span>
+                                        <strong>Do's &amp; Don'ts</strong>
+                                        <small>Golden6.jpg</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-arrow next-btn" id="nextSlideBtn2" aria-label="รูปถัดไป">&rsaquo;</button>
+                        </div>
+                        <div class="carousel-dots" id="carouselDots2" aria-label="ตัวบอกลำดับรูป 5 รูป">
+                            <button type="button" class="carousel-dot is-active" data-dot="0" aria-label="รูปที่ 1"></button>
+                            <button type="button" class="carousel-dot" data-dot="1" aria-label="รูปที่ 2"></button>
+                            <button type="button" class="carousel-dot" data-dot="2" aria-label="รูปที่ 3"></button>
+                            <button type="button" class="carousel-dot" data-dot="3" aria-label="รูปที่ 4"></button>
+                            <button type="button" class="carousel-dot" data-dot="4" aria-label="รูปที่ 5"></button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- กรอบบทที่ 3 -->
+                <aside class="lesson-detail-panel" id="lessonDetailPanel3" aria-live="polite">
+                    <div class="lesson-detail-box topic-theme-green" id="lessonDetailBox3">
+                        <h3 class="detail-title" id="detailTitle3">Matching by Mood &amp; Context (จับคู่ตามอารมณ์งาน)</h3>
+                        <ul class="detail-list" id="detailList3">
+                            <li>
+                                <strong>Clean &amp; Warm (มินิมอล อบอุ่น):</strong> ฟอนต์หัวข้อไม่มีหัวโค้งมนนิดๆ คู่กับฟอนต์เนื้อหาไม่มีหัวทรงโปร่ง สบายตา เหมาะกับเว็บไลฟ์สไตล์ งานคาเฟ่ หรือธรรมชาติ
+                            </li>
+                            <li>
+                                <strong>Formal &amp; Professional (ทางการ วิชาการ):</strong> ฟอนต์หัวข้อมีหัวทรงสุภาพ คู่กับฟอนต์เนื้อหาไม่มีหัวที่อ่านง่ายเรียบเรื่อย เหมาะกับรายงาน งานวิจัย หรือองค์กร
+                            </li>
+                            <li>
+                                <strong>Playful &amp; Modern (สนุกสนาน ทันสมัย):</strong> ฟอนต์หัวข้อทรงฟรีฟอร์มหรือประดิษฐ์ตัวหนา คู่กับฟอนต์เนื้อหาไม่มีหัวทรงโมเดิร์น เหมาะกับโปสเตอร์กิจกรรม สื่อโซเชียล หรือโปรโมชัน
+                            </li>
+                        </ul>
+                        <div class="detail-carousel" id="detailCarousel3" aria-label="สไลด์ภาพประกอบบทที่ 3 จำนวน 10 รูป">
+                            <button type="button" class="carousel-arrow prev-btn" id="prevSlideBtn3" aria-label="รูปก่อนหน้า">&lsaquo;</button>
+                            <div class="carousel-viewport" id="carouselViewport3">
+                                <div class="carousel-slide is-active" data-index="0">
+                                    <img src="Mood1.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 1 Mood" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 1 / 10</span>
+                                        <strong>Mood &amp; Context</strong>
+                                        <small>Mood1.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="1">
+                                    <img src="Mood2.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 2" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 2 / 10</span>
+                                        <strong>Clean &amp; Warm</strong>
+                                        <small>Mood2.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="2">
+                                    <img src="Mood3.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 3" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 3 / 10</span>
+                                        <strong>Formal &amp; Professional</strong>
+                                        <small>Mood3.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="3">
+                                    <img src="Mood4.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 4" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 4 / 10</span>
+                                        <strong>Playful &amp; Modern</strong>
+                                        <small>Mood4.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="4">
+                                    <img src="Mood5.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 5" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 5 / 10</span>
+                                        <strong>Lifestyle &amp; Cafe</strong>
+                                        <small>Mood5.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="5">
+                                    <img src="Mood6.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 6" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 6 / 10</span>
+                                        <strong>Editorial &amp; Research</strong>
+                                        <small>Mood6.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="6">
+                                    <img src="Mood7.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 7" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 7 / 10</span>
+                                        <strong>Social &amp; Event</strong>
+                                        <small>Mood7.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="7">
+                                    <img src="Mood8.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 8" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 8 / 10</span>
+                                        <strong>Brand Tone Match</strong>
+                                        <small>Mood8.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="8">
+                                    <img src="Mood9.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 9" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 9 / 10</span>
+                                        <strong>Context Pairing</strong>
+                                        <small>Mood9.jpg</small>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide" data-index="9">
+                                    <img src="Mood10.jpg" alt="ภาพประกอบบทที่ 3 รูปที่ 10" class="carousel-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="carousel-placeholder">
+                                        <span class="placeholder-badge">รูปที่ 10 / 10</span>
+                                        <strong>Mood Summary</strong>
+                                        <small>Mood10.jpg</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-arrow next-btn" id="nextSlideBtn3" aria-label="รูปถัดไป">&rsaquo;</button>
+                        </div>
+                        <div class="carousel-dots" id="carouselDots3" aria-label="ตัวบอกลำดับรูป 10 รูป">
+                            <button type="button" class="carousel-dot is-active" data-dot="0" aria-label="รูปที่ 1"></button>
+                            <button type="button" class="carousel-dot" data-dot="1" aria-label="รูปที่ 2"></button>
+                            <button type="button" class="carousel-dot" data-dot="2" aria-label="รูปที่ 3"></button>
+                            <button type="button" class="carousel-dot" data-dot="3" aria-label="รูปที่ 4"></button>
+                            <button type="button" class="carousel-dot" data-dot="4" aria-label="รูปที่ 5"></button>
+                            <button type="button" class="carousel-dot" data-dot="5" aria-label="รูปที่ 6"></button>
+                            <button type="button" class="carousel-dot" data-dot="6" aria-label="รูปที่ 7"></button>
+                            <button type="button" class="carousel-dot" data-dot="7" aria-label="รูปที่ 8"></button>
+                            <button type="button" class="carousel-dot" data-dot="8" aria-label="รูปที่ 9"></button>
+                            <button type="button" class="carousel-dot" data-dot="9" aria-label="รูปที่ 10"></button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ส่วนวิดีโอ 3 คลิป (อยู่ถัดจากบทเรียนทันที)
+         ========================================== -->
+    <section class="font-videos-section" id="font-videos" aria-labelledby="fontVideosHeading">
+        <div class="font-videos-inner">
+            <h3 class="font-videos-title" id="fontVideosHeading">Font Pairing Video Guides</h3>
+            <div class="youtube-grid-container">
+                <div class="youtube-card" data-video-id="fp-video-1" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img
+                            src="Font.avif"
+                            alt="10 เทคนิคเลือกและจัดฟอนต์ให้สมดุล"
+                            class="youtube-thumb"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="thumb-fallback" style="display:none;">
+                            <span>TYPOGRAPHY TIPS</span>
+                        </div>
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                        <span class="youtube-duration">08:12</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img
+                            src="GiftLee.jpg"
+                            alt="Gift Lee"
+                            class="youtube-avatar"
+                            onerror="this.style.display='none';"
+                        >
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">10 เทคนิคเลือกและจัดฟอนต์ให้สมดุล</h4>
+                            <p class="youtube-channel">Gift Lee</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="youtube-card" data-video-id="fp-video-2" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img
+                            src="Cadson.avif"
+                            alt="เลือกฟอนต์เนื้อความ (Body Text) ให้อ่านสบาย"
+                            class="youtube-thumb"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="thumb-fallback" style="display:none;">
+                            <span>BODY TEXT GUIDE</span>
+                        </div>
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                        <span class="youtube-duration">11:30</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img
+                            src="Cadson.jpg"
+                            alt="Cadson Demak"
+                            class="youtube-avatar"
+                            onerror="this.style.display='none';"
+                        >
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">เลือกฟอนต์เนื้อความ (Body Text) ให้อ่านสบาย</h4>
+                            <p class="youtube-channel">Cadson Demak</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="youtube-card" data-video-id="fp-video-3" data-aspect="landscape">
+                    <div class="youtube-thumbnail-box">
+                        <img
+                            src="Kittl.avif"
+                            alt="จับคู่ฟอนต์ให้เข้ากับ Mood ของงานออกแบบ"
+                            class="youtube-thumb"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="thumb-fallback" style="display:none;">
+                            <span>PAIRING BY MOOD</span>
+                        </div>
+                        <div class="youtube-play-badge">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                        <span class="youtube-duration">10:15</span>
+                    </div>
+                    <div class="youtube-info">
+                        <img
+                            src="Kittl.jpg"
+                            alt="Kittl"
+                            class="youtube-avatar"
+                            onerror="this.style.display='none';"
+                        >
+                        <div class="youtube-text-group">
+                            <h4 class="youtube-title">จับคู่ฟอนต์ให้เข้ากับ Mood ของงานออกแบบ</h4>
+                            <p class="youtube-channel">Kittl</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- หน้าต่างเล่นวิดีโอแบบ Modal พร้อม Interactive Timestamps และ Key Takeaways -->
+    <div
+        id="videoPlayerModal"
+        class="video-modal-overlay"
+        style="display: none;"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalVideoTitle"
+    >
+        <div class="video-modal-container layout-landscape" id="videoModalContainer">
+            <button
+                type="button"
+                class="video-modal-close"
+                id="closeVideoModalBtn"
+                aria-label="ปิดหน้าต่างวิดีโอ"
+            >
+                &times;
+            </button>
+            <div class="video-player-side">
+                <div class="video-frame-wrapper" id="videoFrameWrapper">
+                    <video id="localVideoPlayer" controls playsinline preload="metadata">
+                        เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+                    </video>
+                </div>
+            </div>
+            <div class="video-sidebar-side">
+                <h3 id="modalVideoTitle" class="modal-v-title">ชื่อวิดีโอ</h3>
+                <p id="modalVideoChannel" class="modal-v-channel">ชื่อช่อง</p>
+                <div>
+                    <a
+                        id="youtubeExternalLink"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="youtube-external-btn"
+                    >
+                        ▶ เปิดดูบน YouTube ↗
+                    </a>
+                </div>
+                <hr class="modal-divider">
+                <div class="timestamps-section">
+                    <h4>
+                        <span class="icon">⏱️</span>
+                        ช่วงเวลาสำคัญ (Interactive Timestamps)
+                    </h4>
+                    <ul id="timestampList" class="timestamp-list"></ul>
+                </div>
+                <div class="takeaways-section">
+                    <h4>
+                        <span class="icon">💡</span>
+                        ข้อสรุปสำคัญ (Key Takeaways)
+                    </h4>
+                    <ul id="takeawayList" class="takeaway-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ส่วนกิจกรรมอัปโหลดภาพ & จัดคู่ฟอนต์ (Font Pairing Studio)
+         ========================================== -->
+    <section class="pairing-studio-section" id="pairingStudio" aria-label="กิจกรรมสร้างผลงานการจับคู่ฟอนต์">
+        <div class="studio-container">
+            <div class="studio-header">
+                <span class="studio-badge">INTERACTIVE WORKSHOP</span>
+                <h2 class="studio-title">Font Pairing Studio (ทดลองจับคู่ฟอนต์)</h2>
+                <p class="studio-subtitle">สร้างผลงานออกแบบของคุณเองได้ง่ายๆ ใน 5 ขั้นตอน</p>
+            </div>
+            <div class="studio-grid">
+                <div class="studio-controls">
+                    <div class="control-card step-card">
+                        <div class="step-num-badge">1</div>
+                        <div class="step-content">
+                            <h3>1. อัปโหลดภาพ (Upload Image)</h3>
+                            <p class="step-desc">เลือกภาพจากอุปกรณ์ของคุณ เพื่อนำมาใช้เป็นพื้นหลังงานออกแบบ</p>
+                            <div class="upload-dropzone" id="uploadZone">
+                                <input type="file" id="bgImageInput" accept="image/*" class="file-input-hidden">
+                                <div class="upload-prompt" id="uploadPrompt">
+                                    <svg class="upload-icon" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                    </svg>
+                                    <span>คลิกเพื่อเลือกภาพ หรือลากไฟล์มาวางที่นี่</span>
+                                </div>
+                                <div class="upload-preview-bar" id="uploadPreviewBar" style="display: none;">
+                                    <span class="filename-text" id="uploadedFileName">image.jpg</span>
+                                    <button type="button" class="remove-img-btn" id="removeImgBtn">&times; ลบภาพ</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-card step-card">
+                        <div class="step-num-badge">2</div>
+                        <div class="step-content">
+                            <h3>2. เลือกคู่ฟอนต์ (Font Pairing)</h3>
+                            <p class="step-desc">เลือกสไตล์ฟอนต์ที่ระบบเตรียมไว้ให้เหมาะกับงานของคุณ</p>
+                            <div class="pair-options-grid">
+                                <div class="pair-option-card selected" data-pair="pair-1">
+                                    <div class="pair-tag">Clean &amp; Warm</div>
+                                    <div class="pair-demo p1-head">หัวข้อ Prompt Bold</div>
+                                    <div class="pair-demo p1-body">เนื้อหา Prompt Regular ทรงโปร่งอ่านง่าย</div>
+                                </div>
+                                <div class="pair-option-card" data-pair="pair-2">
+                                    <div class="pair-tag">Formal &amp; Elegant</div>
+                                    <div class="pair-demo p2-head">หัวข้อ Playfair Serif</div>
+                                    <div class="pair-demo p2-body">เนื้อหา Prompt สุภาพเรียบหรูทางการ</div>
+                                </div>
+                                <div class="pair-option-card" data-pair="pair-3">
+                                    <div class="pair-tag">Playful &amp; Creative</div>
+                                    <div class="pair-demo p3-head">หัวข้อ Charm Script</div>
+                                    <div class="pair-demo p3-body">เนื้อหา Prompt ตัวหนาสดใสมีชีวิตชีวา</div>
+                                </div>
+                                <div class="pair-option-card" data-pair="pair-4">
+                                    <div class="pair-tag">Modern &amp; Tech</div>
+                                    <div class="pair-demo p4-head">หัวข้อ Chakra Petch</div>
+                                    <div class="pair-demo p4-body">เนื้อหา Prompt ลุคคูลทันสมัยแนวไอที</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-card step-card">
+                        <div class="step-num-badge">3</div>
+                        <div class="step-content">
+                            <h3>3. ยืนยันรูปแบบฟอนต์</h3>
+                            <p class="step-desc">กดปุ่มเพื่อล็อกและยืนยันคู่ฟอนต์ที่เลือกใช้งาน</p>
+                            <div class="confirm-row">
+                                <button type="button" class="btn-confirm-pair" id="btnConfirmPair">
+                                    ✓ เลือกคู่นี้
+                                </button>
+                                <span class="confirm-status-text" id="confirmStatusText">เลือกแล้ว: Clean &amp; Warm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-card step-card">
+                        <div class="step-num-badge">4</div>
+                        <div class="step-content">
+                            <h3>4. ใส่ข้อความ</h3>
+                            <p class="step-desc">กรอกชื่อเรื่องและรายละเอียดที่คุณต้องการให้ปรากฏบนภาพ</p>
+                            <div class="text-inputs-group">
+                                <div class="field-group">
+                                    <label for="headerTextInput">ข้อความหัวข้อ (Header Text)</label>
+                                    <input type="text" id="headerTextInput" value="Design Up Studio" placeholder="เช่น สะออน RUN 2024">
+                                </div>
+                                <div class="field-group">
+                                    <label for="bodyTextInput">ข้อความเนื้อหา (Body Text)</label>
+                                    <textarea id="bodyTextInput" rows="2" placeholder="เช่น รายละเอียดงาน วันที่ สถานที่...">เรียนรู้เทคนิคการเลือกจับคู่ฟอนต์อย่างมืออาชีพ</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-card step-card">
+                        <div class="step-num-badge">5</div>
+                        <div class="step-content">
+                            <h3>5. สร้างผลงาน (สร้างภาพ)</h3>
+                            <p class="step-desc">กดปุ่มเพื่อประมวลผลจัดวางภาพ ฟอนต์ และข้อความรวมเป็นผลงาน</p>
+                            <button type="button" class="btn-generate-art" id="btnGenerateArt">
+                                ✨ สร้างภาพผลงาน
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="studio-preview-col">
+                    <div class="canvas-card-wrap">
+                        <div class="canvas-header">
+                            <span>พรีวิวผลงานของคุณ (Live Preview)</span>
+                            <span class="current-font-badge" id="currentFontBadge">Font: Clean &amp; Warm (Prompt)</span>
+                        </div>
+                        <div class="canvas-stage layout-center" id="canvasStage">
+                            <div class="canvas-bg-overlay" id="canvasBgOverlay"></div>
+                            <div class="canvas-content-box">
+                                <h2 class="canvas-title-text font-pair-target-head" id="canvasTitleText">Design Up Studio</h2>
+                                <p class="canvas-body-text font-pair-target-body" id="canvasBodyText">เรียนรู้เทคนิคการเลือกจับคู่ฟอนต์อย่างมืออาชีพ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ปุ่มกลับไปดูความคืบหน้าใน My Learny -->
+    <div class="back-to-mylearny-wrap">
+        <a href="MyLearny.html" class="back-to-mylearny-btn">ดูความคืบหน้าใน My Learny &rarr;</a>
+    </div>
+
+    <!-- แถบล่าง (Footer พื้นหลังสีดำมีดาววิบวับ) -->
+    <footer class="footer-section">
+        <div class="stars-container" id="starsContainerFooter"></div>
+        <div class="footer-inner-container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">Start a Conversation</h3>
+                    <a href="mailto:hello@designup.com" class="footer-email-link">
+                        <span class="footer-plus-icon">+</span>
+                        Email Me
+                    </a>
+                </div>
+                <div class="footer-nav-col">
+                    <a href="DesignUp.html">HOME</a>
+                    <a href="ColorMatching.html">LESSON</a>
+                    <a href="MyLearny.html">MY LEARNY</a>
+                    <a href="profile.html">PROFILE</a>
+                </div>
+                <div class="footer-contact-col">
+                    <p>123-456-7890</p>
+                    <p>hello@designup.com</p>
+                    <p>Bangkok, Thailand 10110</p>
+                </div>
+                <div class="footer-meta-col">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Accessibility Statement</a>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-brand-mark">
+                <h2>DESIGN <span>up!</span></h2>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 by Design Up! . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- เชื่อมโยงไฟล์ JavaScript -->
+    <script src="FontPairing3.js"></script>
+</body>
+</html>

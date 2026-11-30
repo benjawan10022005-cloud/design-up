@@ -1,0 +1,502 @@
+/* ==========================================
+   1. RESET & BASE STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    background-color: #ffffff;
+    font-family: 'Prompt', sans-serif;
+    color: #333333;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==========================================
+   2. NAVBAR & DROPDOWN MENU
+   ========================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px clamp(16px, 4vw, 40px);
+    background-color: #000000;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+.logo-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+.logo-text-stack {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+
+/* ปุ่ม Hamburger (ซ่อนบนหน้าจอใหญ่) */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 6px;
+}
+.hamburger-bar {
+    width: 22px;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.mobile-menu-toggle.is-active .hamburger-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.mobile-menu-toggle.is-active .hamburger-bar:nth-child(2) {
+    opacity: 0;
+}
+.mobile-menu-toggle.is-active .hamburger-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 25px);
+}
+.nav-dropdown {
+    position: relative;
+}
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #cccccc;
+    padding: 8px 12px;
+    transition: color 0.2s;
+    cursor: pointer;
+    font-size: 0.98rem;
+    white-space: nowrap;
+}
+.nav-item:hover,
+.nav-item.active {
+    color: #ff6b00;
+}
+.nav-item.unclickable {
+    cursor: pointer;
+}
+.arrow-down {
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+}
+.nav-dropdown.open .arrow-down {
+    transform: rotate(180deg);
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #1a1a1a;
+    min-width: 240px;
+    border-radius: 8px;
+    padding: 10px 0;
+    z-index: 1001;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.dropdown-right {
+    left: auto;
+    right: 0;
+}
+.dropdown-header {
+    display: block;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    color: #888888;
+}
+.dropdown-menu a {
+    color: #dddddd;
+    padding: 10px 16px;
+    display: block;
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s;
+}
+.dropdown-menu a:hover {
+    background-color: #2a2a2a;
+    color: #ff6b00;
+}
+
+/* เปิด Dropdown ด้วย Hover บนคอมพิวเตอร์ และด้วยการคลิก (.open) บน iPad/มือถือ */
+@media (hover: hover) {
+    .nav-dropdown:hover .dropdown-menu {
+        display: block;
+    }
+}
+.nav-dropdown.open .dropdown-menu {
+    display: block;
+}
+
+/* ==========================================
+   3. MY LEARNING CARDS LAYOUT (ส่วนบน)
+   ========================================== */
+.mylearny-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: clamp(24px, 4vw, 40px) auto clamp(45px, 6vw, 70px) auto;
+    padding: 0 clamp(16px, 3vw, 24px);
+    flex: 1;
+}
+.header-title-box {
+    margin-bottom: clamp(20px, 3vw, 30px);
+}
+.page-title {
+    font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.15;
+}
+.page-subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: #555555;
+    margin-top: 6px;
+}
+.lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 2.5vw, 20px);
+}
+
+/* การ์ดบทเรียนโทนสีส้ม */
+.learning-card.orange-theme {
+    background: linear-gradient(100deg, #ff7a29 0%, #ff9e57 100%);
+    border-radius: 20px;
+    padding: clamp(18px, 2.5vw, 24px);
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 24px);
+    box-shadow: 0 8px 24px rgba(255, 122, 41, 0.25);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.learning-card.orange-theme:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 122, 41, 0.32);
+}
+
+/* กรอบรูปภาพด้านซ้ายของการ์ด */
+.card-left-img {
+    width: 220px;
+    height: 130px;
+    background-color: #ffe6d5;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    transition: transform 0.3s ease;
+}
+.learning-card.orange-theme:hover .card-img {
+    transform: scale(1.05);
+}
+
+/* เนื้อหาตรงกลางของการ์ด */
+.card-content {
+    flex: 1;
+    min-width: 0; /* ป้องกันข้อความดัน layout ทะลุขอบ */
+    color: #ffffff;
+}
+.status-badge {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #ff6600;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+.lesson-title {
+    font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+.lesson-desc {
+    font-size: clamp(0.86rem, 1.8vw, 0.92rem);
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 16px;
+    line-height: 1.45;
+}
+
+/* หลอดความคืบหน้า (0-100%) */
+.progress-bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+}
+.progress-bar-bg {
+    flex: 1;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 10px;
+    transition: width 0.35s ease;
+}
+.progress-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    min-width: 45px;
+    text-align: right;
+}
+
+/* ปุ่มฝั่งขวาของการ์ด */
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.continue-btn,
+.restart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    border: none;
+    font-family: 'Prompt', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+}
+.continue-btn:hover {
+    background-color: #222222;
+    transform: translateX(4px);
+}
+.restart-btn {
+    background-color: #111111;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+.restart-btn:hover {
+    background-color: #ff5722;
+    border-color: #ff5722;
+    transform: scale(1.04);
+}
+.empty-state-msg {
+    text-align: center;
+    color: #777777;
+    font-size: 0.98rem;
+    padding: 24px 16px;
+}
+.empty-state-msg.learned-empty {
+    color: #bbbbbb;
+}
+
+/* ==========================================
+   4. LESSONS LEARNED SECTION (พื้นหลังดำมีดาววิบวับ)
+   ========================================== */
+.lessons-learned-section {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    padding: clamp(50px, 7vw, 80px) clamp(16px, 3vw, 40px) clamp(65px, 8vw, 100px) clamp(16px, 3vw, 40px);
+    overflow: hidden;
+}
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+.learned-inner-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.learned-header-box {
+    margin-bottom: clamp(20px, 3vw, 30px);
+}
+.learned-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+    font-weight: 600;
+    font-style: italic;
+    color: #ffffff;
+    line-height: 1.15;
+}
+.learned-subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: #d0d0d0;
+    margin-top: 6px;
+}
+@keyframes starBlink {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+/* ==========================================
+   5. RESPONSIVE STYLES (ครอบคลุมทุกอุปกรณ์)
+   ========================================== */
+
+/* 5.1 แท็บเล็ต / iPad แนวนอน & จอแล็ปท็อปขนาดเล็ก (<= 1024px) */
+@media (max-width: 1024px) {
+    .card-left-img {
+        width: 190px;
+        height: 120px;
+    }
+}
+
+/* 5.2 แท็บเล็ต / iPad แนวตั้ง & มือถือจอใหญ่ (<= 768px) */
+@media (max-width: 768px) {
+    /* แสดงปุ่ม Hamburger และจัด Nav เป็นเมนูยืดลง */
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #0d0d0d;
+        border-top: 1px solid #222222;
+        padding: 12px 16px 20px 16px;
+        gap: 4px;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .nav-item {
+        justify-content: space-between;
+        width: 100%;
+        padding: 12px 10px;
+        border-bottom: 1px solid #1e1e1e;
+    }
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        min-width: 100%;
+        box-shadow: none;
+        background-color: #161616;
+        border-radius: 6px;
+        margin-top: 4px;
+        padding: 6px 0;
+    }
+    .dropdown-right {
+        right: auto;
+        left: 0;
+    }
+
+    /* ปรับการ์ดบทเรียนให้เรียงจากบนลงล่าง */
+    .learning-card.orange-theme {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 18px;
+    }
+    .card-left-img {
+        width: 100%;
+        height: 180px;
+    }
+    .progress-bar-wrapper {
+        max-width: 100%;
+    }
+    .card-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 4px;
+    }
+}
+
+/* 5.3 สมาร์ทโฟนขนาดกลางและเล็ก (<= 480px) */
+@media (max-width: 480px) {
+    .logo-icon-svg {
+        width: 32px;
+        height: 30px;
+    }
+    .logo-text-stack {
+        font-size: 1rem;
+    }
+    .card-left-img {
+        height: 155px;
+    }
+    .card-actions {
+        justify-content: stretch;
+    }
+    .continue-btn,
+    .restart-btn {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.92rem;
+    }
+}
